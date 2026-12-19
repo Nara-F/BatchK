@@ -1,0 +1,51 @@
+{
+  "project": "BatchK",
+  "device_kind": "cuda",
+  "device": "NVIDIA L4",
+  "source_id": "6987bfc5cbbecd922263cbad790f40b89d312e6aff5cc257d685d90d7b58e6c4",
+  "repetitions": 3,
+  "checks": {
+    "exactness": {
+      "verified": true,
+      "command": "for r in 0 1 2; do bash src/round.sh 1216 \"$r\"; done",
+      "artifact": "docs/results/runtime.json",
+      "sha256": "cc31294c62d9eed59a68768d3c062f7ac51c453ea5a12782909c98273b9825a1"
+    },
+    "cublas": {
+      "verified": true,
+      "command": "for r in 0 1 2; do bash src/round.sh 1216 \"$r\"; done",
+      "artifact": "docs/results/runtime.json",
+      "sha256": "cc31294c62d9eed59a68768d3c062f7ac51c453ea5a12782909c98273b9825a1"
+    },
+    "tiled": {
+      "verified": true,
+      "command": "for r in 0 1 2; do bash src/round.sh 1216 \"$r\"; done",
+      "artifact": "docs/results/runtime.json",
+      "sha256": "cc31294c62d9eed59a68768d3c062f7ac51c453ea5a12782909c98273b9825a1"
+    },
+    "faiss": {
+      "verified": true,
+      "command": "for r in 0 1 2; do bash src/round.sh 1216 \"$r\"; done",
+      "artifact": "docs/results/runtime.json",
+      "sha256": "cc31294c62d9eed59a68768d3c062f7ac51c453ea5a12782909c98273b9825a1"
+    },
+    "online_p99": {
+      "verified": true,
+      "command": "for r in 0 1 2; do bash src/round.sh 1216 \"$r\"; done",
+      "artifact": "docs/results/runtime.json",
+      "sha256": "cc31294c62d9eed59a68768d3c062f7ac51c453ea5a12782909c98273b9825a1"
+    },
+    "offline_qps": {
+      "verified": true,
+      "command": "for r in 0 1 2; do bash src/round.sh 1216 \"$r\"; done",
+      "artifact": "docs/results/runtime.json",
+      "sha256": "cc31294c62d9eed59a68768d3c062f7ac51c453ea5a12782909c98273b9825a1"
+    },
+    "losses": {
+      "verified": true,
+      "command": "for r in 0 1 2; do bash src/round.sh 1216 \"$r\"; done",
+      "artifact": "docs/results/runtime.json",
+      "sha256": "cc31294c62d9eed59a68768d3c062f7ac51c453ea5a12782909c98273b9825a1"
+    }
+  }
+}

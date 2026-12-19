@@ -1,0 +1,7 @@
+/build/
+/outputs/
+__pycache__/
+*.pyc
+.env
+*.nsys-rep
+*.ncu-rep

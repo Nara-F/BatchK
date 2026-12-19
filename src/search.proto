@@ -1,0 +1,15 @@
+syntax = "proto3";
+package batchk.rpc;
+
+service Retrieval {
+  rpc Search(Query) returns (Result);
+}
+message Query {
+  repeated float vector = 1;
+  bool background = 2;
+}
+message Match {
+  uint32 row = 1;
+  float score = 2;
+}
+message Result { repeated Match hits = 1; }
