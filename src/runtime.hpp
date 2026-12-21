@@ -22,6 +22,7 @@ struct Reply { Status status; Hits hits; };
 struct Config {
     std::size_t lanes = 2, batch = 32, capacity = 1024;
     std::chrono::microseconds hold{50};
+    int k = 10;
 };
 
 // The caller owns the engine until shutdown. Each lane has one exclusive worker.

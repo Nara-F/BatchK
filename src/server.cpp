@@ -42,16 +42,17 @@ public:
 };
 
 int main(int argc,char** argv) try {
-    if (argc<2 || argc>5) throw std::invalid_argument("usage: server DB [lanes [batch [port]]]");
+    if (argc<2 || argc>6) throw std::invalid_argument("usage: server DB [lanes [batch [port [k]]]]");
     Config config;
     config.capacity=64;
     if (argc>2) config.lanes=std::stoul(argv[2]);
     if (argc>3) config.batch=std::stoul(argv[3]);
     int port=argc>4 ? std::stoi(argv[4]) : 50051;
+    if (argc>5) config.k=std::stoi(argv[5]);
     if (port<1 || port>65535) throw std::invalid_argument("invalid port");
     std::ifstream file(argv[1]);
     int n,d;
-    if (!(file>>n>>d) || n<10 || n>1000000 || d<1 || d>2048)
+    if (!(file>>n>>d) || n<10 || n>max_cuda_rows || d<1 || d>2048)
         throw std::invalid_argument("expected N D then N rows");
     std::vector<Vector> db;
     for (int i=0;i<n;++i) {
@@ -82,7 +83,7 @@ int main(int argc,char** argv) try {
     builder.RegisterService(&service);
     auto server=builder.BuildAndStart();
     if (!server) throw std::runtime_error("cannot start service");
-    std::cout<<"READY "<<addr<<" rows="<<n<<" dim="<<d<<std::endl;
+    std::cout<<"READY "<<addr<<" rows="<<n<<" dim="<<d<<" k="<<config.k<<std::endl;
     int signal;
     sigwait(&signals,&signal);
     server->Shutdown(system_clock::now()+seconds(5));

@@ -10,10 +10,12 @@ using namespace std::chrono;
 using namespace batchk;
 struct Stats { std::vector<long> us; int failures=0; };
 int main(int argc,char** argv) try {
-    if (argc<2 || argc>5) throw std::invalid_argument("usage: client 'v1 v2 ...' [threads [calls_each [port]]]");
+    if (argc<2 || argc>6) throw std::invalid_argument("usage: client 'v1 v2 ...' [threads [calls_each [port [expected_k]]]]");
     int threads=argc>2 ? std::stoi(argv[2]) : 1;
     int calls=argc>3 ? std::stoi(argv[3]) : 1;
     int port=argc>4 ? std::stoi(argv[4]) : 50051;
+    int k=argc>5 ? std::stoi(argv[5]) : 10;
+    if (k<10 || k>1024) throw std::invalid_argument("invalid k");
     if (threads<1 || threads>128 || calls<1 || calls>1000000 || port<1 || port>65535)
         throw std::invalid_argument("invalid load or port");
     rpc::Query query;
@@ -37,7 +39,7 @@ int main(int argc,char** argv) try {
             rpc::Result result;
             auto status=stub->Search(&context,request,&result);
             auto elapsed=duration_cast<microseconds>(steady_clock::now()-t).count();
-            if (!status.ok() || result.hits_size()!=10) {
+            if (!status.ok() || result.hits_size()!=k) {
                 if (!stats.failures++) std::cerr<<"RPC "<<status.error_code()<<" "<<status.error_message()<<'\n';
                 continue;
             }

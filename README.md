@@ -2,11 +2,13 @@
 
 BatchK runs exhaustive inner-product Top-K retrieval and measures how much offline work a single GPU can finish while serving online queries.
 
+[L4 experiment reports and figures](docs/results/README.md) · [Scale study](docs/results/l4-scale/README.md) · [Next steps](docs/TODO.md)
+
 ## C++ CUDA serving
 
-A resident GPU index serves exact inner-product Top-10 over unary gRPC. The C++ path has its own CUDA kernels and does not depend on Python for serving. The Python experiments below remain a separate reference workload.
+A resident GPU index serves exact inner-product Top-K (default 10) over unary gRPC. The C++ path has its own CUDA kernels and does not depend on Python for serving. The Python experiments below remain a separate reference workload.
 
-On Linux with GNU Make 4.3+, GCC, CUDA Toolkit 13.2 and the Debian packages `libgrpc++-dev libprotobuf-dev protobuf-compiler-grpc protobuf-compiler pkg-config`, run the following from the repository root. Set `CUDA_HOME` to the toolkit root and `ARCH` to your GPU target (default `sm_89` for L4).
+On Linux with GNU Make 4.3+, GCC, CUDA Toolkit 13.2 including cuBLAS and CUDA Profiler API development files, and the Debian packages `libgrpc++-dev libprotobuf-dev protobuf-compiler-grpc protobuf-compiler pkg-config`, run the following from the repository root. Set `CUDA_HOME` to the toolkit root and `ARCH` to your GPU target (default `sm_89` for L4).
 
 ```sh
 make check
@@ -22,11 +24,114 @@ printf '10 2\n1 0\n0 1\n2 1\n3 2\n4 3\n5 4\n6 5\n7 6\n8 7\n9 8\n' > build/demo.d
 build/server build/demo.db 2 32 50051
 ```
 
-In another terminal run `build/client '1 0'` to get row 9 with score 9 first, followed by rows 8 through 2, then 0 and 1. Run `build/client '1 0' 16 625` for 10,000 loopback calls. Stop with Ctrl-C. The text format is N D followed by N rows of D finite floats. Supported sizes are 10–1,000,000 rows and 1–2,048 columns subject to available memory. The CLI arguments after the database select worker lanes (1–16), maximum batch (1–32) and port. The client takes a quoted query followed by optional thread count, calls per thread and port.
+In another terminal run `build/client '1 0'` to get row 9 with score 9 first, followed by rows 8 through 2, then 0 and 1. Run `build/client '1 0' 16 625` for 10,000 loopback calls. Stop with Ctrl-C. The text format is N D followed by N rows of D finite floats. Supported sizes are 10–16,000,000 rows and 1–2,048 columns subject to available memory. The CLI arguments after the database select worker lanes (1–16), maximum batch (1–32) and port. The client takes a quoted query followed by optional thread count, calls per thread and port.
 
 The [protobuf API](src/search.proto) accepts a vector and background flag. Use a gRPC deadline (server cap 30 s). The plaintext endpoint binds to loopback only. Synchronous RPC handlers wait on C++ futures with a bounded gRPC thread budget. In-process callers can submit asynchronously to [Runtime](src/runtime.hpp). The server admits up to 64 waiting requests plus running batches. Online requests precede background work, with earliest deadline first within each class. Workers hold underfilled online batches for up to 50 µs, skip the hold near expiry, and fill unused slots from queued background work. Overload returns RESOURCE_EXHAUSTED. Expired work is skipped before dispatch or discarded after execution. Running kernels cannot be preempted. Background work can starve under sustained online saturation.
 
-The read-only database is transposed once. A CUDA block scores 256 rows, retains ten winners, and a second kernel merges stripes. Accumulation is FP32 FMA with ascending row IDs for ties. Close scores may differ from the CPU double reference. Each lane owns a nonblocking stream, completion event, pinned staging buffers and fixed device scratch. Completion gates reuse. No device-wide barrier or per-batch CUDA allocation is needed in steady state. The service assumes one visible GPU and returns INTERNAL on execution failure. Restart after a fatal device error.
+The read-only database is transposed once. At k=10 a CUDA block scores 256 rows, retains ten winners, and a second kernel merges stripes. Accumulation is FP32 FMA with ascending row IDs for ties. Close scores may differ from the CPU double reference. Each lane owns a nonblocking stream, completion event, pinned staging buffers and fixed device scratch. Completion gates reuse. No device-wide barrier or per-batch CUDA allocation is needed in steady state. The service assumes one visible GPU and returns INTERNAL on execution failure. Restart after a fatal device error.
+
+### Varying k
+
+Append k after the server port and the expected count after the client port.
+Each server uses one k for all requests, with 10 ≤ k ≤ min(N, 1024).
+For example, with at least 1024 rows use `build/server data.db 1 32 50051 1024`.
+The wire format is unchanged.
+
+The provisional default above 10 sorts 1024 scores per block using CUB radix
+sort and merges pairs of sorted lists, keeping k at each level. Each output
+rank uses a binary search. This avoids repeated scans of all stripe winners.
+The original repeated selection is limited to k ≤ 256 by its stripe width.
+The [L4 sweep](docs/results/l4-k/README.md) reports workload-specific crossover points. The service still uses the provisional default.
+
+```sh
+make build/sweep
+build/sweep 100000 128 100 > build/sweep.csv
+# After make serving
+bash tests/service.sh 2 32 2 50051 1024
+```
+
+The sweep checks integer-valued queries against the CPU reference and checks
+all-zero ties before timing. It reports single-lane batch latency and aggregate
+queries/s including transfers and host result construction, excluding RPC and
+queueing. Compare p50 and p95 at the same batch and k across repeated runs.
+
+### FP32 scoring comparison
+
+The [L4 comparison](docs/results/l4-gemm/README.md) measures the fused path
+against cuBLAS with the same Top-K selector per point. Use
+`build/sweep 100000 128 50 compare` for independently warmed scoring paths.
+The factory accepts `Scoring::cublas` for GEMM or `Scoring::fused` for the
+original one-query kernel. The server defaults to `Scoring::tiled` with
+automatic query grouping for D=128. Single queries and other dimensions
+keep the original path. A fifth argument overrides BLOCK_B for benchmarks.
+
+### Multi-query Fusion
+
+See the [experiment index](docs/results/README.md) and [L4 hardware counters](docs/results/l4-ncu/README.md).
+The new path uses warp integer reductions (target sm_80 or newer). Each
+thread block stages a group of queries in shared memory, reuses each loaded
+database value across that group and retains local winners per query.
+The fastest-varying grid coordinate selects the query group so neighboring
+blocks can reuse the same stripe through L2. The original sweep and
+`compare` modes still measure the original kernels.
+
+```sh
+make build/cuda_test build/sweep
+build/cuda_test
+build/sweep 1000000 128 20 tiles
+build/sweep 1000000 128 30 tiles verify
+```
+
+In these two modes the block_b column encodes -2 for automatic grouping,
+-1 for cuBLAS, 0 for original Fusion, and positive numbers for forced groups.
+The engine API itself uses zero for automatic grouping.
+
+### CUTLASS single and dual tiling
+
+Optional experiments use the CUTLASS 4.2.1 CuTe FP32 SIMT GEMM primitive
+and a custom in-kernel Top-K epilogue. Set CUTLASS_HOME to the unpacked
+CUTLASS source root. The regular build does not require CUTLASS.
+
+```sh
+export CUTLASS_HOME=/path/to/cutlass-4.2.1
+make -j2 build/sweep build/cuda_test
+build/cuda_test cutlass
+for n in 100000 1000000; do
+    build/sweep "$n" 128 20 cutlass > "build/warp$n.csv"
+done
+```
+
+Use `Scoring::cutlass` for one output prefix per GEMM tile or
+`Scoring::cutlass_dual` to merge up to four consecutive tiles on chip.
+Both require D=128 and Selection::automatic. The benchmark includes
+original Fusion, cuBLAS FP32 + Top-K and Multi-Query Fusion for comparison.
+See the [measurements](docs/results/l4-cutlass/README.md). Neither
+experiment changes the server default.
+
+### Scale tests and optional L4 dispatch
+
+`cuda_index(db)` uploads a column-major database with at most 32 MiB of
+host transpose scratch. Use the returned shared index with
+`cuda_engine(index, cfg, Selection::automatic, Scoring::adaptive)` to enable
+the experimental D=128 policy in a CUTLASS build. The selector in
+[src/cuda_engine.hpp](src/cuda_engine.hpp) uses the actual batch length.
+Each lane reserves scratch for its largest reachable combination. The default
+server continues to use multi-query Fusion. The 16M size limit assumes the
+database and scratch fit. Large indexes were tested with one lane only.
+
+```sh
+make CUTLASS_HOME=/path/to/cutlass-4.2.1 build/sweep build/cuda_test
+build/cuda_test cutlass
+# Arguments after the mode select the starting rotation and max batch.
+build/sweep 100000 128 50 adaptive 0 32
+build/sweep 2500000 128 20 cutlass 0 32
+# Stress subset: k = 10, 128, 256, 1024
+build/sweep 16000000 128 10 cutlass 0 32 stress
+```
+
+Rebuild the scale figures and tables from the checked-in CSVs with
+`python3 tests/summarize_scale.py` and rsvg-convert. See the
+[measurement notes](docs/results/l4-scale/README.md) for timing scope.
 
 ### Loopback results on one NVIDIA L4
 
