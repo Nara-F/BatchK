@@ -2,6 +2,7 @@
 #include <cuda_runtime.h>
 #include <math_constants.h>
 #include <climits>
+#include <cstdio>
 #ifdef BATCHK_CUTLASS
 #include <cute/tensor.hpp>
 #include <cute/algorithm/gemm.hpp>
@@ -200,15 +201,31 @@ __global__ void multi_sort(const float* matrix,const float* queries,Candidate* o
     }
 }
 
+#ifndef BATCHK_DUAL_STEPS
+#define BATCHK_DUAL_STEPS 4
+#endif
+constexpr int dual_steps=BATCHK_DUAL_STEPS;
+static_assert(dual_steps==2 || dual_steps==4 || dual_steps==8);
+#ifdef BATCHK_RADIX_ROWS
+constexpr int radix_rows=BATCHK_RADIX_ROWS;
+constexpr int radix_b=BATCHK_RADIX_B;
+static_assert(radix_rows==1 || radix_rows==2 || radix_rows==4);
+static_assert(radix_b==2 || radix_b==4 || radix_b==8);
+static_assert(radix_rows*radix_b<=16);
+#endif
 #ifdef BATCHK_CUTLASS
 #include "cutlass_topk.hpp"
 #endif
 
 int gemm_steps(Scoring mode) {
-    return mode==Scoring::cutlass ? 1 : mode==Scoring::cutlass_dual ? 4 : 0;
+    return mode==Scoring::cutlass ? 1 : mode==Scoring::cutlass_dual ? dual_steps : 0;
 }
 
 int stripe_count(int n,int k,bool radix,int steps) {
+#ifdef BATCHK_RADIX_ROWS
+    if (steps && k<=width*radix_rows)
+        return (n-1)/(steps*width*radix_rows)+1;
+#endif
     int size=steps ? steps*(k<=width ? width : tile) : (radix ? tile : width);
     return (n+size-1)/size;
 }
@@ -374,6 +391,20 @@ public:
             output=std::max(output,b*k*((radix || steps) ? (lists+1)/2 : 1));
             if (selected==Scoring::cublas) gemm_batch=b;
         }
+        // The resident index has already been deducted from free memory.
+        // Library workspaces and concurrent allocations can still cause OOM.
+        const auto candidates=(std::size_t(partial)+output)*sizeof(Candidate);
+        const auto scores=std::size_t(gemm_batch)*n*sizeof(float);
+        const auto per_lane=candidates+scores+capacity*dim*sizeof(float);
+        std::size_t available,total;
+        check(cudaMemGetInfo(&available,&total));
+        if (per_lane>available/cfg.lanes)
+            throw std::runtime_error("insufficient GPU memory (bytes): resident index="+
+                std::to_string(std::size_t(n)*dim*sizeof(float))+
+                " candidates/lane="+std::to_string(candidates)+
+                " scores/lane="+std::to_string(scores)+
+                " all lanes including queries="+std::to_string(per_lane*cfg.lanes)+
+                " free="+std::to_string(available));
         for (std::size_t i=0;i<cfg.lanes;++i) {
             lanes.emplace_back(std::make_unique<Lane>(cfg.batch,dim,k,partial,output));
             if (gemm_batch) lanes.back()->enable_gemm(std::size_t(gemm_batch)*n);
@@ -419,8 +450,8 @@ public:
 #ifdef BATCHK_CUTLASS
                 if (steps==1)
                     launch_cutlass<1>(s.stream,matrix.ptr,s.queries.ptr,winners,n,b,k,stripes);
-                else if (steps==4)
-                    launch_cutlass<4>(s.stream,matrix.ptr,s.queries.ptr,winners,n,b,k,stripes);
+                else if (steps==dual_steps)
+                    launch_cutlass<dual_steps>(s.stream,matrix.ptr,s.queries.ptr,winners,n,b,k,stripes);
                 else
 #endif
                 if (gemm)
@@ -430,6 +461,16 @@ public:
                     sort_tiles<false><<<dim3(stripes,b),width,0,s.stream>>>
                         (matrix.ptr,s.queries.ptr,winners,n,dim,k);
                 check(cudaGetLastError());
+#if defined(BATCHK_PHASE_CLOCKS) && defined(BATCHK_CUTLASS)
+                if (steps && k>width) {
+                    unsigned long long clocks[3]{};
+                    check(cudaStreamSynchronize(s.stream));
+                    check(cudaMemcpyFromSymbol(clocks,phase_cycles,sizeof(clocks)));
+                    std::fprintf(stderr,"%d,%d,%llu,%llu,%llu\n",steps,k,clocks[0],clocks[1],clocks[2]);
+                    unsigned long long zero[3]{};
+                    check(cudaMemcpyToSymbol(phase_cycles,zero,sizeof(zero)));
+                }
+#endif
                 for (int lists=stripes;lists>1;lists=(lists+1)/2) {
                     merge_pairs<<<dim3((lists+1)/2,b),std::min(width,((k+31)/32)*32),cache ? 2*k*sizeof(Candidate) : 0,s.stream>>>
                         (winners,next,lists,k,cache);

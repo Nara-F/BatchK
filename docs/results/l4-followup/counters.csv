@@ -1,0 +1,287 @@
+capture,id,kernel,regs,ns,sm_pct,l2_pct,read_B,write_B,local_load_sectors,local_store_sectors
+roof-4-1,0,"void unnamed>::multi_sort<4>(const float *, const float *, unnamed>::Candidate *, int, int, int)",56,2087712,12.24,0.32,591915520,2680448,0,0
+roof-4-1,1,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,6016,16.99,47.58,769920,0,0,0
+roof-4-1,2,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4640,11.67,48.25,388608,0,0,0
+roof-4-1,3,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4064,6.55,50.68,194176,0,0,0
+roof-4-1,4,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3776,3.57,53.77,100864,0,0,0
+roof-4-1,5,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3840,1.81,54.75,53632,0,0,0
+roof-4-1,6,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3520,0.97,66.08,28672,0,0,0
+roof-4-1,7,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3648,0.48,65.42,17920,0,0,0
+roof-4-1,8,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3008,0.30,65.34,10880,0,0,0
+roof-4-1,9,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,2848,0.15,81.68,7808,0,0,0
+roof-4-1,10,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,2848,0.08,77.58,6272,0,0,0
+roof-4-32,0,"void unnamed>::multi_sort<4>(const float *, const float *, unnamed>::Candidate *, int, int, int)",56,6763392,76.23,87.51,635353088,37641088,0,0
+roof-4-32,1,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,85856,41.82,45.28,24003456,30592,0,0
+roof-4-32,2,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,44544,39.30,45.54,12014208,0,0,0
+roof-4-32,3,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,24032,36.18,45.58,6027776,0,0,0
+roof-4-32,4,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,13856,31.51,45.71,3037312,0,0,0
+roof-4-32,5,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,9088,23.64,45.91,1557376,0,0,0
+roof-4-32,6,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,6016,17.43,47.13,785408,0,0,0
+roof-4-32,7,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4640,11.94,48.41,407424,0,0,0
+roof-4-32,8,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4224,6.81,51.04,203264,0,0,0
+roof-4-32,9,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3936,3.46,54.79,102656,0,0,0
+roof-4-32,10,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3904,1.82,61.65,54400,0,0,0
+roof-4-8,0,"void unnamed>::multi_sort<4>(const float *, const float *, unnamed>::Candidate *, int, int, int)",56,2311936,55.01,49.13,592814464,9745792,0,0
+roof-4-8,1,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,24128,35.92,45.39,6032512,0,0,0
+roof-4-8,2,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,13920,31.61,45.70,3018112,0,0,0
+roof-4-8,3,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,8640,25.05,46.24,1528448,0,0,0
+roof-4-8,4,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,6144,17.62,47.50,770048,0,0,0
+roof-4-8,5,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4896,10.96,47.84,398336,0,0,0
+roof-4-8,6,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4480,6.01,50.99,200960,0,0,0
+roof-4-8,7,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3776,3.70,54.44,105344,0,0,0
+roof-4-8,8,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3904,1.80,60.33,52992,0,0,0
+roof-4-8,9,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3840,0.92,66.11,28672,0,0,0
+roof-4-8,10,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3680,0.48,76.70,16896,0,0,0
+roof-cublas-1,0,"void gemvNSP_kernel<float, float, float, float, 1, 4, 4, 1024, 0, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<const float>, cublasGemvTensorStridedBatched<const float>, cublasGemvTensorStridedBatched<float>, float>>(T10)",64,1999360,8.11,0.81,574720384,6043520,0,0
+roof-cublas-1,1,"void batchk::<unnamed>::sort_tiles<1>(const float *, const float *, batchk::<unnamed>::Candidate *, int, int, int)",47,172704,69.91,24.22,4738432,0,0,0
+roof-cublas-1,2,"batchk::<unnamed>::merge_pairs(const batchk::<unnamed>::Candidate *, batchk::<unnamed>::Candidate *, int, int, bool)",20,6016,17.53,47.03,771200,0,0,0
+roof-cublas-1,3,"batchk::<unnamed>::merge_pairs(const batchk::<unnamed>::Candidate *, batchk::<unnamed>::Candidate *, int, int, bool)",20,4576,10.89,48.30,389376,0,0,0
+roof-cublas-1,4,"batchk::<unnamed>::merge_pairs(const batchk::<unnamed>::Candidate *, batchk::<unnamed>::Candidate *, int, int, bool)",20,4128,6.27,51.85,194176,0,0,0
+roof-cublas-1,5,"batchk::<unnamed>::merge_pairs(const batchk::<unnamed>::Candidate *, batchk::<unnamed>::Candidate *, int, int, bool)",20,3872,3.58,55.95,100736,0,0,0
+roof-cublas-1,6,"batchk::<unnamed>::merge_pairs(const batchk::<unnamed>::Candidate *, batchk::<unnamed>::Candidate *, int, int, bool)",20,3680,1.82,59.60,53760,0,0,0
+roof-cublas-1,7,"batchk::<unnamed>::merge_pairs(const batchk::<unnamed>::Candidate *, batchk::<unnamed>::Candidate *, int, int, bool)",20,3456,0.98,70.65,28288,0,0,0
+roof-cublas-1,8,"batchk::<unnamed>::merge_pairs(const batchk::<unnamed>::Candidate *, batchk::<unnamed>::Candidate *, int, int, bool)",20,3552,0.49,73.58,18048,0,0,0
+roof-cublas-1,9,"batchk::<unnamed>::merge_pairs(const batchk::<unnamed>::Candidate *, batchk::<unnamed>::Candidate *, int, int, bool)",20,2880,0.30,79.04,10624,0,0,0
+roof-cublas-1,10,"batchk::<unnamed>::merge_pairs(const batchk::<unnamed>::Candidate *, batchk::<unnamed>::Candidate *, int, int, bool)",20,2848,0.15,75.68,8064,0,0,0
+roof-cublas-1,11,"batchk::<unnamed>::merge_pairs(const batchk::<unnamed>::Candidate *, batchk::<unnamed>::Candidate *, int, int, bool)",20,2976,0.08,84.98,6400,0,0,0
+roof-cublas-32,0,ampere_sgemm_128x64_nn,122,2456544,27.89,24.11,575632512,133266048,0,0
+roof-cublas-32,1,"void batchk::<unnamed>::sort_tiles<1>(const float *, const float *, batchk::<unnamed>::Candidate *, int, int, int)",47,5260544,73.03,22.87,154885632,28330752,0,0
+roof-cublas-32,2,"batchk::<unnamed>::merge_pairs(const batchk::<unnamed>::Candidate *, batchk::<unnamed>::Candidate *, int, int, bool)",20,85856,41.77,45.17,24006528,28800,0,0
+roof-cublas-32,3,"batchk::<unnamed>::merge_pairs(const batchk::<unnamed>::Candidate *, batchk::<unnamed>::Candidate *, int, int, bool)",20,44512,40.59,45.39,12013568,0,0,0
+roof-cublas-32,4,"batchk::<unnamed>::merge_pairs(const batchk::<unnamed>::Candidate *, batchk::<unnamed>::Candidate *, int, int, bool)",20,23936,36.48,45.59,6034048,0,0,0
+roof-cublas-32,5,"batchk::<unnamed>::merge_pairs(const batchk::<unnamed>::Candidate *, batchk::<unnamed>::Candidate *, int, int, bool)",20,13792,31.30,45.85,3041536,0,0,0
+roof-cublas-32,6,"batchk::<unnamed>::merge_pairs(const batchk::<unnamed>::Candidate *, batchk::<unnamed>::Candidate *, int, int, bool)",20,9184,23.71,45.46,1557888,0,0,0
+roof-cublas-32,7,"batchk::<unnamed>::merge_pairs(const batchk::<unnamed>::Candidate *, batchk::<unnamed>::Candidate *, int, int, bool)",20,6112,17.59,46.84,785152,0,0,0
+roof-cublas-32,8,"batchk::<unnamed>::merge_pairs(const batchk::<unnamed>::Candidate *, batchk::<unnamed>::Candidate *, int, int, bool)",20,4640,11.72,48.43,407424,0,0,0
+roof-cublas-32,9,"batchk::<unnamed>::merge_pairs(const batchk::<unnamed>::Candidate *, batchk::<unnamed>::Candidate *, int, int, bool)",20,4096,6.91,51.79,203008,0,0,0
+roof-cublas-32,10,"batchk::<unnamed>::merge_pairs(const batchk::<unnamed>::Candidate *, batchk::<unnamed>::Candidate *, int, int, bool)",20,4000,3.40,54.96,102656,0,0,0
+roof-cublas-32,11,"batchk::<unnamed>::merge_pairs(const batchk::<unnamed>::Candidate *, batchk::<unnamed>::Candidate *, int, int, bool)",20,3872,1.78,61.55,54144,0,0,0
+roof-cublas-8,0,void cutlass::Kernel2<cutlass_80_simt_sgemm_128x32_8x5_nn_align1>(T1::Params),80,2163520,19.98,10.58,585870080,34751744,0,0
+roof-cublas-8,1,"void batchk::<unnamed>::sort_tiles<1>(const float *, const float *, batchk::<unnamed>::Candidate *, int, int, int)",47,1321056,72.71,23.03,38688512,0,0,0
+roof-cublas-8,2,"batchk::<unnamed>::merge_pairs(const batchk::<unnamed>::Candidate *, batchk::<unnamed>::Candidate *, int, int, bool)",20,24128,35.68,45.26,6030080,0,0,0
+roof-cublas-8,3,"batchk::<unnamed>::merge_pairs(const batchk::<unnamed>::Candidate *, batchk::<unnamed>::Candidate *, int, int, bool)",20,13792,31.37,45.56,3021184,0,0,0
+roof-cublas-8,4,"batchk::<unnamed>::merge_pairs(const batchk::<unnamed>::Candidate *, batchk::<unnamed>::Candidate *, int, int, bool)",20,8640,24.94,46.28,1527680,0,0,0
+roof-cublas-8,5,"batchk::<unnamed>::merge_pairs(const batchk::<unnamed>::Candidate *, batchk::<unnamed>::Candidate *, int, int, bool)",20,6016,18.01,47.61,770304,0,0,0
+roof-cublas-8,6,"batchk::<unnamed>::merge_pairs(const batchk::<unnamed>::Candidate *, batchk::<unnamed>::Candidate *, int, int, bool)",20,4896,10.78,48.16,398592,0,0,0
+roof-cublas-8,7,"batchk::<unnamed>::merge_pairs(const batchk::<unnamed>::Candidate *, batchk::<unnamed>::Candidate *, int, int, bool)",20,4320,6.16,51.13,200704,0,0,0
+roof-cublas-8,8,"batchk::<unnamed>::merge_pairs(const batchk::<unnamed>::Candidate *, batchk::<unnamed>::Candidate *, int, int, bool)",20,3744,3.69,42.99,104832,0,0,0
+roof-cublas-8,9,"batchk::<unnamed>::merge_pairs(const batchk::<unnamed>::Candidate *, batchk::<unnamed>::Candidate *, int, int, bool)",20,3840,1.82,59.09,52992,0,0,0
+roof-cublas-8,10,"batchk::<unnamed>::merge_pairs(const batchk::<unnamed>::Candidate *, batchk::<unnamed>::Candidate *, int, int, bool)",20,3776,0.89,67.76,29056,0,0,0
+roof-cublas-8,11,"batchk::<unnamed>::merge_pairs(const batchk::<unnamed>::Candidate *, batchk::<unnamed>::Candidate *, int, int, bool)",20,3776,0.47,74.92,16640,0,0,0
+roof-dual-1,0,"void unnamed>::cutlass_warp<4, 0>(const float *, const float *, unnamed>::Candidate *, int, int, int)",96,2090144,11.94,0.33,594585088,2854528,0,0
+roof-dual-1,1,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,5984,17.52,46.91,771072,0,0,0
+roof-dual-1,2,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4832,11.35,48.53,389376,0,0,0
+roof-dual-1,3,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4128,6.19,51.79,194432,0,0,0
+roof-dual-1,4,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3808,3.57,58.54,100864,0,0,0
+roof-dual-1,5,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3840,1.80,59.61,53632,0,0,0
+roof-dual-1,6,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3520,0.94,66.22,28800,0,0,0
+roof-dual-1,7,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3648,0.49,78.28,17920,0,0,0
+roof-dual-1,8,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,2880,0.30,80.39,10752,0,0,0
+roof-dual-1,9,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,2880,0.15,84.24,7680,0,0,0
+roof-dual-1,10,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,2816,0.08,77.84,7040,0,0,0
+roof-dual-32,0,"void unnamed>::cutlass_warp<4, 0>(const float *, const float *, unnamed>::Candidate *, int, int, int)",96,3400704,71.60,75.38,609745920,36185728,0,0
+roof-dual-32,1,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,85888,41.20,45.27,24003712,24960,0,0
+roof-dual-32,2,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,44480,40.11,45.47,12014976,0,0,0
+roof-dual-32,3,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,24064,35.93,45.63,6031744,0,0,0
+roof-dual-32,4,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,13760,31.38,45.77,3037952,0,0,0
+roof-dual-32,5,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,8960,24.37,45.37,1556864,0,0,0
+roof-dual-32,6,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,5984,17.34,47.23,785152,0,0,0
+roof-dual-32,7,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4736,11.43,47.67,406784,0,0,0
+roof-dual-32,8,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3968,6.69,50.20,204032,0,0,0
+roof-dual-32,9,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3872,3.49,54.23,102784,0,0,0
+roof-dual-32,10,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3936,1.86,60.57,54400,0,0,0
+roof-dual-8,0,"void unnamed>::cutlass_warp<4, 0>(const float *, const float *, unnamed>::Candidate *, int, int, int)",96,2089056,24.30,2.30,585266048,9503872,0,0
+roof-dual-8,1,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,24128,36.09,45.46,6034944,0,0,0
+roof-dual-8,2,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,13952,31.48,45.48,3016832,0,0,0
+roof-dual-8,3,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,8672,25.57,46.13,1526528,0,0,0
+roof-dual-8,4,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,6240,18.20,47.06,770432,0,0,0
+roof-dual-8,5,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4832,10.91,47.92,397440,0,0,0
+roof-dual-8,6,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4320,6.18,49.68,200704,0,0,0
+roof-dual-8,7,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3744,3.69,54.86,104960,0,0,0
+roof-dual-8,8,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3808,1.83,61.91,52992,0,0,0
+roof-dual-8,9,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3712,0.92,66.67,29056,0,0,0
+roof-dual-8,10,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3744,0.47,76.43,16896,0,0,0
+roof-fusion-1,0,"void unnamed>::sort_tiles<0>(const float *, const float *, unnamed>::Candidate *, int, int, int)",40,2112928,12.08,0.38,598205312,2694272,0,0
+roof-fusion-1,1,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,6112,17.83,46.59,771200,0,0,0
+roof-fusion-1,2,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4736,11.20,48.15,389248,0,0,0
+roof-fusion-1,3,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4256,6.44,50.91,194560,0,0,0
+roof-fusion-1,4,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3776,3.53,55.75,100608,0,0,0
+roof-fusion-1,5,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3680,1.82,60.13,53504,0,0,0
+roof-fusion-1,6,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3424,0.97,67.12,28288,0,0,0
+roof-fusion-1,7,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3520,0.49,75.69,17664,0,0,0
+roof-fusion-1,8,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,2848,0.30,76.92,10752,0,0,0
+roof-fusion-1,9,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,2848,0.15,76.72,8064,0,0,0
+roof-fusion-1,10,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,2912,0.08,71.12,6400,0,0,0
+roof-fusion-32,0,"void unnamed>::sort_tiles<0>(const float *, const float *, unnamed>::Candidate *, int, int, int)",40,65422240,14.02,0.38,19042342272,39523200,0,0
+roof-fusion-32,1,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,85792,41.59,45.31,24006400,25856,0,0
+roof-fusion-32,2,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,44672,40.88,45.55,12021632,0,0,0
+roof-fusion-32,3,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,24064,36.58,45.58,6033024,0,0,0
+roof-fusion-32,4,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,13824,31.72,45.77,3038592,0,0,0
+roof-fusion-32,5,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,9248,23.91,45.99,1555968,0,0,0
+roof-fusion-32,6,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,6016,17.49,47.57,785664,0,0,0
+roof-fusion-32,7,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4736,11.68,47.77,408064,0,0,0
+roof-fusion-32,8,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4032,6.81,50.93,203008,0,0,0
+roof-fusion-32,9,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4032,3.55,55.36,102656,0,0,0
+roof-fusion-32,10,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3808,1.84,60.72,54528,0,0,0
+roof-fusion-8,0,"void unnamed>::sort_tiles<0>(const float *, const float *, unnamed>::Candidate *, int, int, int)",40,16352864,12.46,0.38,4751681024,10962176,0,0
+roof-fusion-8,1,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,24128,36.42,45.43,6033408,0,0,0
+roof-fusion-8,2,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,13984,31.45,45.65,3017600,0,0,0
+roof-fusion-8,3,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,8544,24.77,46.06,1524736,0,0,0
+roof-fusion-8,4,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,5952,18.06,47.60,769024,0,0,0
+roof-fusion-8,5,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4928,11.01,48.61,397312,0,0,0
+roof-fusion-8,6,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4352,6.13,51.77,200832,0,0,0
+roof-fusion-8,7,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3776,3.67,54.57,104960,0,0,0
+roof-fusion-8,8,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3840,1.80,58.58,53504,0,0,0
+roof-fusion-8,9,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3808,0.92,69.03,29056,0,0,0
+roof-fusion-8,10,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3712,0.48,71.87,17024,0,0,0
+roof-single-1,0,"void unnamed>::cutlass_warp<1, 0>(const float *, const float *, unnamed>::Candidate *, int, int, int)",63,2048864,12.20,1.00,586083840,5663872,0,0
+roof-single-1,1,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,13856,31.10,45.54,3036160,0,0,0
+roof-single-1,2,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,8896,24.58,46.50,1526272,0,0,0
+roof-single-1,3,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,6080,17.36,47.05,769024,0,0,0
+roof-single-1,4,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4640,11.23,48.27,388352,0,0,0
+roof-single-1,5,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4096,6.44,50.19,194816,0,0,0
+roof-single-1,6,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3808,3.60,52.96,100224,0,0,0
+roof-single-1,7,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3712,1.77,59.98,53760,0,0,0
+roof-single-1,8,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3328,1.01,65.91,28544,0,0,0
+roof-single-1,9,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3616,0.49,80.80,17920,0,0,0
+roof-single-1,10,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,2912,0.30,72.66,10624,0,0,0
+roof-single-1,11,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,2848,0.15,85.45,7808,0,0,0
+roof-single-1,12,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,2848,0.08,80.27,6144,0,0,0
+roof-single-32,0,"void unnamed>::cutlass_warp<1, 0>(const float *, const float *, unnamed>::Candidate *, int, int, int)",63,3398944,67.75,77.11,604091904,140876032,0,0
+roof-single-32,1,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,503680,27.44,44.67,96896640,42513152,0,0
+roof-single-32,2,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,208160,34.19,45.00,48054912,10855424,0,0
+roof-single-32,3,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,85600,40.92,45.29,24006784,11904,0,0
+roof-single-32,4,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,44320,40.31,45.44,12018816,0,0,0
+roof-single-32,5,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,24032,36.08,45.67,6028416,0,0,0
+roof-single-32,6,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,13824,31.45,45.70,3039744,0,0,0
+roof-single-32,7,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,9056,24.22,45.77,1561216,0,0,0
+roof-single-32,8,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,6016,17.34,47.16,784128,0,0,0
+roof-single-32,9,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4800,12.19,48.22,406656,0,0,0
+roof-single-32,10,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4032,6.71,51.40,200960,0,0,0
+roof-single-32,11,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4000,3.48,55.17,102528,0,0,0
+roof-single-32,12,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3904,1.82,61.97,54528,0,0,0
+roof-single-8,0,"void unnamed>::cutlass_warp<1, 0>(const float *, const float *, unnamed>::Candidate *, int, int, int)",63,2250720,20.95,7.43,588397440,34030208,0,0
+roof-single-8,1,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,85760,40.88,45.20,24097280,9728,0,0
+roof-single-8,2,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,44608,39.93,45.24,12028160,0,0,0
+roof-single-8,3,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,24096,35.60,45.42,6030592,0,0,0
+roof-single-8,4,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,13760,31.68,45.62,3019648,0,0,0
+roof-single-8,5,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,8640,24.74,46.02,1526784,0,0,0
+roof-single-8,6,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,6016,17.64,47.20,768128,0,0,0
+roof-single-8,7,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,5056,10.92,47.89,396672,0,0,0
+roof-single-8,8,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4288,6.30,52.01,197376,0,0,0
+roof-single-8,9,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3840,3.70,52.53,104704,0,0,0
+roof-single-8,10,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3808,1.79,61.67,52864,0,0,0
+roof-single-8,11,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3776,0.93,69.06,29056,0,0,0
+roof-single-8,12,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3904,0.46,83.68,16768,0,0,0
+radix-2-4-4-256,0,"void unnamed>::cutlass_topk<2, 4, 4>(const float *, const float *, unnamed>::Candidate *, int, int, int)",64,9262080,79.91,87.53,620567680,36874368,0,0
+radix-2-4-4-256,1,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,83168,48.08,45.92,23054208,65024,0,0
+radix-2-4-4-256,2,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,43584,46.74,46.21,11570688,0,0,0
+radix-2-4-4-256,3,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,23616,41.51,46.40,5832576,0,0,0
+radix-2-4-4-256,4,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,14144,35.08,46.61,2961664,0,0,0
+radix-2-4-4-256,5,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,9376,26.70,47.42,1514624,0,0,0
+radix-2-4-4-256,6,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,6528,20.40,47.42,783232,0,0,0
+radix-2-4-4-256,7,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,5280,12.22,49.55,387456,0,0,0
+radix-2-4-4-256,8,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4608,6.74,50.46,197120,0,0,0
+radix-2-4-4-256,9,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4064,3.95,54.56,99968,0,0,0
+radix-2-4-4-257,0,"void unnamed>::cutlass_topk<2, 4, 4>(const float *, const float *, unnamed>::Candidate *, int, int, int)",64,9303488,79.50,87.55,620460672,37113344,0,0
+radix-2-4-4-257,1,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,87616,52.98,47.60,24211584,205056,0,0
+radix-2-4-4-257,2,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,45696,50.34,48.09,12153216,0,0,0
+radix-2-4-4-257,3,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,24512,45.46,48.29,6132608,0,0,0
+radix-2-4-4-257,4,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,14848,37.15,48.35,3131904,0,0,0
+radix-2-4-4-257,5,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,9248,29.66,49.24,1594112,0,0,0
+radix-2-4-4-257,6,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,6688,21.19,49.46,828032,0,0,0
+radix-2-4-4-257,7,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,5184,14.25,51.05,408704,0,0,0
+radix-2-4-4-257,8,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4640,7.17,52.26,209280,0,0,0
+radix-2-4-4-257,9,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4160,4.43,57.52,105216,0,0,0
+radix-2-8-4-256,0,"void unnamed>::cutlass_topk<2, 8, 4>(const float *, const float *, unnamed>::Candidate *, int, int, int)",78,10073440,70.58,75.34,614710144,36203392,0,0
+radix-2-8-4-256,1,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,83392,47.98,46.01,23044992,86144,0,0
+radix-2-8-4-256,2,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,43328,46.60,46.18,11571840,256,0,0
+radix-2-8-4-256,3,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,23616,41.64,46.32,5830784,0,0,0
+radix-2-8-4-256,4,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,14048,34.83,46.23,2961920,0,0,0
+radix-2-8-4-256,5,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,8992,27.15,46.54,1514496,0,0,0
+radix-2-8-4-256,6,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,6048,19.87,47.06,782848,0,0,0
+radix-2-8-4-256,7,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,5120,12.08,49.21,387712,0,0,0
+radix-2-8-4-256,8,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4640,6.78,51.70,197120,0,0,0
+radix-2-8-4-256,9,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4032,3.92,54.63,100480,0,0,0
+radix-2-8-4-257,0,"void unnamed>::cutlass_topk<2, 8, 4>(const float *, const float *, unnamed>::Candidate *, int, int, int)",78,10176608,69.69,75.33,614832256,36425344,0,0
+radix-2-8-4-257,1,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,87488,52.42,47.81,24214272,226432,0,0
+radix-2-8-4-257,2,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,46080,50.68,48.27,12151552,128,0,0
+radix-2-8-4-257,3,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,24608,45.53,48.39,6134272,0,0,0
+radix-2-8-4-257,4,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,15136,37.14,47.99,3131904,0,0,0
+radix-2-8-4-257,5,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,9504,29.06,48.90,1595776,0,0,0
+radix-2-8-4-257,6,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,6496,21.19,49.09,826624,0,0,0
+radix-2-8-4-257,7,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4992,13.95,51.14,410496,0,0,0
+radix-2-8-4-257,8,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4864,7.70,51.93,209152,0,0,0
+radix-2-8-4-257,9,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4032,4.37,55.76,104832,0,0,0
+radix-4-2-4-256,0,"void unnamed>::cutlass_topk<4, 2, 4>(const float *, const float *, unnamed>::Candidate *, int, int, int)",64,7431296,71.83,93.72,628647040,19757184,0,0
+radix-4-2-4-256,1,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,43872,45.63,46.03,11569920,0,0,0
+radix-4-2-4-256,2,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,23520,41.10,46.48,5835008,0,0,0
+radix-4-2-4-256,3,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,14016,34.82,46.49,2962176,0,0,0
+radix-4-2-4-256,4,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,8992,25.54,46.92,1513088,0,0,0
+radix-4-2-4-256,5,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,6240,19.53,46.98,783872,0,0,0
+radix-4-2-4-256,6,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,5056,12.20,48.78,386560,0,0,0
+radix-4-2-4-256,7,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4448,6.99,51.31,194304,0,0,0
+radix-4-2-4-256,8,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4064,3.95,54.94,99712,0,0,0
+radix-4-2-4-257,0,"void unnamed>::cutlass_topk<4, 2, 4>(const float *, const float *, unnamed>::Candidate *, int, int, int)",64,7424416,71.82,93.73,628528256,19721472,0,0
+radix-4-2-4-257,1,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,45664,50.39,48.02,12157696,128,0,0
+radix-4-2-4-257,2,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,24576,44.44,48.21,6130944,0,0,0
+radix-4-2-4-257,3,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,15008,36.26,48.28,3131904,0,0,0
+radix-4-2-4-257,4,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,9056,29.00,49.02,1592576,0,0,0
+radix-4-2-4-257,5,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,6368,21.26,48.58,829568,0,0,0
+radix-4-2-4-257,6,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4832,13.76,50.38,409344,0,0,0
+radix-4-2-4-257,7,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4448,7.90,51.63,204928,0,0,0
+radix-4-2-4-257,8,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4096,4.38,56.86,105088,0,0,0
+radix-4-4-2-256,0,"void unnamed>::cutlass_topk<4, 4, 2>(const float *, const float *, unnamed>::Candidate *, int, int, int)",80,7064992,66.62,87.55,617724416,36677376,0,0
+radix-4-4-2-256,1,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,83008,48.30,45.92,23041664,68992,0,0
+radix-4-4-2-256,2,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,43584,46.33,46.06,11572480,0,0,0
+radix-4-4-2-256,3,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,23520,41.25,46.23,5830784,0,0,0
+radix-4-4-2-256,4,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,14080,35.15,46.08,2963328,0,0,0
+radix-4-4-2-256,5,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,9088,26.36,46.82,1514112,0,0,0
+radix-4-4-2-256,6,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,6176,20.20,47.01,783488,0,0,0
+radix-4-4-2-256,7,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,5216,11.83,48.52,387840,0,0,0
+radix-4-4-2-256,8,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4576,6.59,51.10,196992,0,0,0
+radix-4-4-2-256,9,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,3936,3.90,53.84,100224,0,0,0
+radix-4-4-2-257,0,"void unnamed>::cutlass_topk<4, 4, 2>(const float *, const float *, unnamed>::Candidate *, int, int, int)",80,7099616,66.17,87.56,618517376,37005312,0,0
+radix-4-4-2-257,1,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,87392,53.10,47.68,24212992,187136,0,0
+radix-4-4-2-257,2,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,45600,50.22,48.08,12150144,128,0,0
+radix-4-4-2-257,3,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,24608,45.51,48.33,6127872,0,0,0
+radix-4-4-2-257,4,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,15040,37.04,48.51,3131136,0,0,0
+radix-4-4-2-257,5,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,9440,28.93,48.77,1593728,0,0,0
+radix-4-4-2-257,6,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,6528,21.94,48.77,827136,0,0,0
+radix-4-4-2-257,7,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,5024,14.42,49.86,409856,0,0,0
+radix-4-4-2-257,8,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4576,7.16,52.58,209408,0,0,0
+radix-4-4-2-257,9,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4064,4.49,54.46,104704,0,0,0
+radix-4-4-4-256,0,"void unnamed>::cutlass_topk<4, 4, 4>(const float *, const float *, unnamed>::Candidate *, int, int, int)",80,7212736,65.79,87.47,618466176,19181056,0,0
+radix-4-4-4-256,1,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,43936,45.71,46.10,11569792,128,0,0
+radix-4-4-4-256,2,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,23520,41.62,46.56,5832192,0,0,0
+radix-4-4-4-256,3,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,13984,35.63,46.66,2961408,0,0,0
+radix-4-4-4-256,4,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,9184,26.44,47.13,1512960,0,0,0
+radix-4-4-4-256,5,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,6336,19.27,47.06,784128,0,0,0
+radix-4-4-4-256,6,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,5184,11.73,48.75,386432,0,0,0
+radix-4-4-4-256,7,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4352,6.69,51.24,193408,0,0,0
+radix-4-4-4-256,8,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4160,3.87,53.99,102528,0,0,0
+radix-4-4-4-257,0,"void unnamed>::cutlass_topk<4, 4, 4>(const float *, const float *, unnamed>::Candidate *, int, int, int)",80,7243680,65.46,87.47,618931456,19204480,0,0
+radix-4-4-4-257,1,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,45536,50.11,48.15,12158848,128,0,0
+radix-4-4-4-257,2,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,24800,45.19,48.57,6131968,0,0,0
+radix-4-4-4-257,3,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,15328,37.26,48.33,3134720,0,0,0
+radix-4-4-4-257,4,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,9152,29.55,48.90,1589632,0,0,0
+radix-4-4-4-257,5,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,6560,22.09,48.37,829696,0,0,0
+radix-4-4-4-257,6,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,5088,14.62,51.11,409600,0,0,0
+radix-4-4-4-257,7,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4416,7.99,52.52,204160,0,0,0
+radix-4-4-4-257,8,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4000,4.37,55.69,104832,0,0,0
+radix-4-4-8-256,0,"void unnamed>::cutlass_topk<4, 4, 8>(const float *, const float *, unnamed>::Candidate *, int, int, int)",80,7257952,65.21,87.33,619258240,10228608,0,0
+radix-4-4-8-256,1,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,23584,41.86,46.27,5833600,0,0,0
+radix-4-4-8-256,2,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,14080,35.13,46.37,2960000,0,0,0
+radix-4-4-8-256,3,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,8960,25.53,46.72,1514496,0,0,0
+radix-4-4-8-256,4,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,6048,20.26,46.68,780032,0,0,0
+radix-4-4-8-256,5,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,5216,12.24,49.10,386304,0,0,0
+radix-4-4-8-256,6,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4384,7.03,51.27,195072,2304,0,0
+radix-4-4-8-256,7,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4032,3.92,52.95,99968,0,0,0
+radix-4-4-8-257,0,"void unnamed>::cutlass_topk<4, 4, 8>(const float *, const float *, unnamed>::Candidate *, int, int, int)",80,7334816,64.75,87.33,619588352,10269952,0,0
+radix-4-4-8-257,1,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,24736,44.58,48.44,6129280,0,0,0
+radix-4-4-8-257,2,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,15168,37.11,48.40,3137792,0,0,0
+radix-4-4-8-257,3,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,9056,28.45,49.27,1592960,0,0,0
+radix-4-4-8-257,4,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,6336,21.64,48.96,825856,0,0,0
+radix-4-4-8-257,5,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4960,13.84,50.82,409728,0,0,0
+radix-4-4-8-257,6,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4672,7.78,53.03,207232,0,0,0
+radix-4-4-8-257,7,"unnamed>::merge_pairs(const unnamed>::Candidate *, unnamed>::Candidate *, int, int, bool)",20,4064,4.53,56.72,105088,0,0,0

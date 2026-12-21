@@ -9,6 +9,7 @@
 | 03 | [大索引上的差距来自哪里？增大 BLOCK_B 能改善多少？](l4-ncu/README.md) | 1M、B=32、k=10 的[自动调度复核](l4-ncu/README.md#自动调度复核)中，P50 从 65.38 ms 降到 2.37 ms，同轮 cuBLAS 为 6.09 ms。100K 有边缘回退。 | [Nsight Compute 计数器](l4-ncu/kernels.csv) |
 | 04 | [CuTe GEMM 尾部应多久输出一次 Top-K？](l4-cutlass/README.md) | k≤256 改用 warp 内选择后，dual 的 P50 低于 single 的测点由 16/72 增至 44/72，其中 42 个为五条路径中最快。 | 第二版 [100K](l4-cutlass/warp100000.csv) · [1M](l4-cutlass/warp1000000.csv) |
 | 05 | [规模变化后，哪些路径能重复领先？](l4-scale/README.md) | 10K、100K、1M 分别有 16/36、19/36、16/18 点三轮 P50 同胜。1M 仅测 B≤4，2.5M 单轮中 dual 领先 23/36 点。 | [图表](l4-scale/README.md#各规模整批-p50) · [路径汇总](l4-scale/summary.csv) · [逐点选择](l4-scale/choices.csv) |
+| 06 | [FAISS、跨轮复测与 Roofline](l4-followup/README.md) | B=32、k=128 时三个规模的 dual 均领先。2.5M、k=1024、B=32 时 FAISS 更快，dual 节省 1322 MiB。 | [汇总](l4-followup/summary.csv) · [计数器](l4-followup/counters.csv) · [逐轮胜者](l4-followup/winners.csv) |
 
 ## 如何解读
 

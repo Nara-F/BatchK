@@ -52,6 +52,12 @@ __device__ __forceinline__ void fold_prefix(Key* best,const Key* incoming,int k)
     __syncthreads();
 }
 
+#ifdef BATCHK_PHASE_CLOCKS
+// Diagnostic build only. Sum elapsed cycles over CTAs, including stalls.
+// These counters cannot be converted to wall time by adding across SMs.
+__device__ unsigned long long phase_cycles[3];
+#endif
+
 template<int Rows,int B,int Steps>
 __global__ void cutlass_topk(const float* matrix,const float* queries,Candidate* out,
                             int n,int count,int k) {
@@ -69,7 +75,20 @@ __global__ void cutlass_topk(const float* matrix,const float* queries,Candidate*
     for (int step=0;step<Steps;++step) {
         int first=start+step*rows+threadIdx.x;
         if (start+step*rows>=n) break;
+#ifdef BATCHK_PHASE_CLOCKS
+        __syncthreads();
+        auto begin=clock64();
+#endif
         auto acc=fragment_gemm<Rows,B>(matrix,q,n,first);
+#ifdef BATCHK_PHASE_CLOCKS
+        // Keep the compiler from sinking accumulator instructions past the clock.
+        #pragma unroll
+        for (int x=0;x<Rows;++x)
+            #pragma unroll
+            for (int y=0;y<B;++y) asm volatile("" :: "f"(acc(x,y)));
+        __syncthreads();
+        auto scored=clock64();
+#endif
         // Custom epilogue: the accumulator never becomes a global score matrix.
         #pragma unroll
         for (int i=0;i<B;++i) {
@@ -101,6 +120,15 @@ __global__ void cutlass_topk(const float* matrix,const float* queries,Candidate*
                 if (step) fold_prefix<Rows>(best+i*k,work.incoming,k);
             }
         }
+#ifdef BATCHK_PHASE_CLOCKS
+        __syncthreads();
+        auto selected=clock64();
+        if (!threadIdx.x) {
+            atomicAdd(phase_cycles,scored-begin);
+            atomicAdd(phase_cycles+1,selected-scored);
+            atomicAdd(phase_cycles+2,1ULL);
+        }
+#endif
     }
     if constexpr (Steps>1) {
         for (int j=threadIdx.x;j<B*k;j+=width) {
@@ -228,6 +256,14 @@ __global__ void cutlass_warp(const float* matrix,const float* queries,Candidate*
 template<int Steps>
 void launch_cutlass(cudaStream_t stream,const float* matrix,const float* queries,
                     Candidate* out,int n,int b,int k,int stripes) {
+#ifdef BATCHK_RADIX_ROWS
+    if (k<=width*radix_rows) {
+        cutlass_topk<radix_rows,radix_b,Steps>
+            <<<dim3((b+radix_b-1)/radix_b,stripes),width,0,stream>>>
+            (matrix,queries,out,n,b,k);
+        return;
+    }
+#endif
     if (k<=32)
         cutlass_warp<Steps,true><<<dim3((b+7)/8,stripes),width,0,stream>>>
             (matrix,queries,out,n,b,k);

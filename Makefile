@@ -48,3 +48,6 @@ build/client: src/client.cpp $(RPC_OBJS)
 
 build/sweep: tests/sweep.cpp build/cuda_engine.o
 	$(NVCC) -O2 -std=c++17 -Isrc -Xcompiler=-pthread $^ -lcublas -o $@
+
+build/l4_lanes: tests/l4_lanes.cpp build/cuda_engine.o
+	$(NVCC) -O2 -std=c++17 -Isrc -Xcompiler=-pthread $^ -lcublas -o $@

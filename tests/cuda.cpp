@@ -56,7 +56,7 @@ static void check_cutlass() {
         }
         Config cfg;
         cfg.lanes=1;
-        for (int k:{10,11,16,17,31,32,127,255,256,257,513,1023,1024}) {
+        for (int k:{10,11,16,17,31,32,33,127,255,256,257,513,1023,1024}) {
             if (n<k) continue;
             cfg.k=k;
             for (auto mode:{Scoring::cutlass,Scoring::cutlass_dual,Scoring::adaptive}) {
@@ -105,8 +105,89 @@ static void check_adaptive() {
     std::cout<<"PASS: shared index and adaptive batch dispatch\n";
 }
 
+// Non-integral inputs with exactly representable sums and a one-ULP
+// boundary. Keeping the reference independent of reduction order lets us
+// require identical row IDs even for the pedantic cuBLAS path.
+static void check_fractional() {
+    std::vector<Vector> db(4103,Vector(128,0.125f));
+    std::vector<Vector> queries(7,Vector(128,0.25f));
+    for (int i=0;i<4103;++i) db[i][0]=float(i%71)/128;
+    db.front()[0]=0.75f;
+    db.back()=db.front();
+    db[2048][0]=0.75f-1.f/524288;
+    Batch batch;
+    for (auto& q:queries) batch.push_back(&q);
+    auto index=cuda_index(db);
+    Config cfg;
+    cfg.lanes=1;
+    for (int k:{31,32,33,255,256,257}) {
+        cfg.k=k;
+        auto ref=exact_ip(db,queries.front(),k);
+        for (auto mode:{Scoring::adaptive,Scoring::cublas,Scoring::cutlass_dual,
+                       Scoring::cutlass,Scoring::tiled,Scoring::fused}) {
+            auto engine=cuda_engine(index,cfg,Selection::automatic,mode);
+            auto result=engine->run(0,batch);
+            for (std::size_t i=0;i<batch.size();++i)
+                for (int j=0;j<k;++j)
+                    if (result.at(i).at(j).id!=ref[j].id || result[i][j].score!=ref[j].score)
+                        throw std::runtime_error("fractional top-k mismatch");
+        }
+    }
+    std::cout<<"PASS: fractional scores, duplicate IDs and near ties"<<std::endl;
+}
+
+// For continuous inputs, an ID may change when FP32 rounding reorders
+// nearly equal scores. Check each returned ID and every omitted challenger.
+static void check_continuous() {
+    std::mt19937 rng(90210);
+    std::uniform_real_distribution<float> uniform(-1.f,1.f);
+    std::vector<Vector> db(4103,Vector(128)),queries(7,Vector(128));
+    for (auto& row:db) for (auto& x:row) x=uniform(rng);
+    for (auto& row:queries) for (auto& x:row) x=uniform(rng);
+    db.back()=db.front()=queries.front();
+    Batch batch;
+    std::vector<Hits> refs;
+    for (auto& q:queries) {
+        batch.push_back(&q);
+        refs.push_back(exact_ip(db,q,257));
+    }
+    auto index=cuda_index(db);
+    Config cfg;
+    cfg.lanes=1;
+    // Each product has magnitude <=1. Bound 128 multiply-adds and
+    // 128 additions by gamma(256) times the sum of absolute products.
+    constexpr double u=0x1p-24, tolerance=128*256*u/(1-256*u);
+    for (int k:{31,32,33,255,256,257}) {
+        cfg.k=k;
+        for (auto mode:{Scoring::adaptive,Scoring::cublas,Scoring::cutlass_dual,
+                       Scoring::cutlass,Scoring::tiled,Scoring::fused}) {
+            auto engine=cuda_engine(index,cfg,Selection::automatic,mode);
+            auto hits=engine->run(0,batch);
+            for (std::size_t i=0;i<batch.size();++i) {
+                const auto& result=hits.at(i);
+                std::vector<bool> seen(db.size());
+                if (int(result.size())!=k) throw std::runtime_error("wrong count");
+                for (int j=0;j<k;++j) {
+                    auto v=result[j];
+                    if (seen.at(v.id) || (j && better(v,result[j-1])) ||
+                        std::abs(v.score-dot(db[v.id],queries[i]))>tolerance ||
+                        std::abs(v.score-refs[i][j].score)>tolerance)
+                        throw std::runtime_error("continuous score or rank mismatch");
+                    seen[v.id]=true;
+                }
+                for (int j=0;j<k;++j) {
+                    auto v=refs[i][j];
+                    if (!seen[v.id] && v.score>result.back().score+tolerance)
+                        throw std::runtime_error("missing winner");
+                }
+            }
+        }
+    }
+    std::cout<<"PASS: continuous FP32 scores, IDs and rank bounds"<<std::endl;
+}
+
 int main(int argc,char** argv) {
-    if (argc==2 && std::string(argv[1])=="cutlass") { check_cutlass(); check_adaptive(); }
+    if (argc==2 && std::string(argv[1])=="cutlass") { check_cutlass(); check_adaptive(); check_fractional(); check_continuous(); }
     check_tiles();
     std::mt19937 rng(42);
     for (int n : {10, 517, 100000}) {

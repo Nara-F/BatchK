@@ -113,24 +113,35 @@ static void tiles(const std::vector<Vector>& db,const std::vector<Vector>& queri
 }
 
 static void benchmark_cutlass(const std::vector<Vector>& db,const std::vector<Vector>& queries,
-                              const std::vector<Hits>& oracle,int runs,int round,int max_batch,bool stress,bool adaptive) {
+                              const std::vector<Hits>& oracle,int runs,int round,int max_batch,bool stress,bool adaptive,bool heldout) {
     auto index=cuda_index(db);
     struct Variant { Scoring mode; const char* name; };
     Variant modes[]={{Scoring::fused,"original"},{Scoring::cublas,"cublas"},
         {Scoring::tiled,"multi"},{Scoring::cutlass,"single"},{Scoring::cutlass_dual,"dual"}};
     if (round<0 || max_batch<1 || max_batch>32) throw std::invalid_argument("invalid round or max batch");
     std::rotate(modes,modes+((round%5)*2)%5,modes+5);
+    if (heldout) {
+        modes[0]={Scoring::adaptive,"adaptive"};
+        modes[1]={Scoring::cublas,"cublas"};
+        modes[2]={Scoring::cutlass_dual,"dual"};
+        std::rotate(modes,modes+round%3,modes+3);
+    }
     if (adaptive) modes[0]={Scoring::adaptive,"adaptive"};
     std::cout<<"n,d,k,batch,mode,runs,p50_us,p95_us,qps\n";
-    for (int k:{10,32,128,256,512,1024}) {
+    const std::vector<int> ks_test=heldout ? std::vector<int>{10,31,32,33,255,256,257,512,1024}
+                                           : std::vector<int>{10,32,128,256,512,1024};
+    const std::vector<int> batches=heldout ? std::vector<int>{1,3,7,15,25,31}
+                                           : std::vector<int>{1,2,4,8,16,32};
+    for (int k:ks_test) {
         if (stress && (k==32 || k==512)) continue;
         Config cfg;
         cfg.lanes=1;
         cfg.k=k;
-        for (auto variant:modes) {
+        for (auto& variant:modes) {
+            if (heldout && &variant==modes+3) break;
             if (adaptive && variant.mode!=Scoring::adaptive) break;
             auto engine=cuda_engine(index,cfg,Selection::automatic,variant.mode);
-            for (int b:{1,2,4,8,16,32}) {
+            for (int b:batches) {
                 if (b>max_batch) break;
                 Batch batch;
                 for (int i=0;i<b;++i) batch.push_back(&queries[i]);
@@ -195,7 +206,8 @@ int main(int argc,char** argv) try {
     }
     std::vector<Hits> oracle;
     bool adaptive=argc>4 && std::string(argv[4])=="adaptive";
-    bool sweep=adaptive || (argc>4 && std::string(argv[4])=="cutlass");
+    bool heldout=argc>4 && std::string(argv[4])=="heldout";
+    bool sweep=heldout || adaptive || (argc>4 && std::string(argv[4])=="cutlass");
     int oracle_count=argc>6 && sweep ? std::stoi(argv[6]) : 32;
     if (oracle_count<1 || oracle_count>32) throw std::invalid_argument("invalid query count");
     for (int i=0;i<oracle_count;++i) fill(queries[i]);
@@ -214,7 +226,7 @@ int main(int argc,char** argv) try {
     if (sweep) {
         if (d!=128) throw std::invalid_argument("CUTLASS requires D=128");
         benchmark_cutlass(db,queries,oracle,runs,argc>5 ? std::stoi(argv[5]) : 0,
-                          oracle_count,argc>7 && std::string(argv[7])=="stress",adaptive);
+                          oracle_count,argc>7 && std::string(argv[7])=="stress",adaptive,heldout);
         return 0;
     }
     if (argc>4 && std::string(argv[4])=="tiles") {
