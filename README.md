@@ -4,9 +4,9 @@ English | [简体中文](README.zh-CN.md)
 
 BatchK scans a GPU-resident index and returns the k highest inner products for each query. **Adaptive chooses a path for each call using index size N, result count k and actual batch size B.** The same engine handles full and partial batches. The current policy targets NVIDIA L4, FP32 and D=128, with k=10–1024 and B=1–32.
 
-## 1 · How Adaptive selects a path
+## 1 · One engine for full and partial batches
 
-The [selector](src/cuda_engine.hpp) uses fixed thresholds with no online benchmarking. **Dual** covers the general case, with exceptions for small indexes and k=10. Build with CUTLASS and request Adaptive explicitly. The serving example still defaults to multi.
+Build with CUTLASS and request Adaptive when creating the engine. The example sets a maximum batch size of 32. If the last batch contains four queries, the [selector](src/cuda_engine.hpp) uses four to choose the path. It needs no online benchmarking or index rebuild.
 
 ```cpp
 batchk::Config cfg;
@@ -16,21 +16,37 @@ auto engine = batchk::cuda_engine(db, cfg, batchk::Selection::automatic,
                                  batchk::Scoring::adaptive);
 ```
 
-![Dispatch by N, k and actual B across multi, single, dual and cuBLAS](docs/results/l4-overview/policy.svg)
+## 2 · How the experiments shaped Adaptive
 
-Within each k group, the columns represent B=1–4, 5–23 and 24–32. Adjacent identical choices share a cell. For example, at N=100K and k=512, B=4 uses multi, B=8 uses dual and B=32 uses single. The engine sizes scratch space for all reachable batch sizes at construction and shares the index across paths.
+### Why did skipping the score matrix take longer?
 
-## 2 · Why these paths
+Our first kernel, **original**, assigned each block one query and a slice of the index. It kept the local Top-K while computing inner products, then merged the candidate lists across blocks. The [first sweep](docs/results/l4-k/README.md) focused on local selection. As k grew, radix sorting overtook repeated maximum reductions.
 
-**Dual reduces merge work on large indexes.** Both single and dual fuse scoring with local Top-K to avoid writing a full N×B score matrix. Single emits candidates after each step. Dual accumulates four steps by default. In the [Nsight experiment](docs/results/l4-followup/README.md) at 1M, k=128 and B=32, both first kernels took about 3.4 ms. Dual cut subsequent merges from 0.911 to 0.200 ms. The cuBLAS GEMM took only 2.457 ms, followed by 5.461 ms for selection and merging.
+We then asked how much faster we could score an entire batch at once. For a baseline, **cuBLAS + Top-K** used FP32 matrix multiplication to write all N×B scores and a separate kernel to select the winners. Even with the extra write and read, the [second experiment](docs/results/l4-gemm/README.md) measured 5.57 ms against 65.39 ms for original at 1M, B=32 and k=10, an **11.74× speedup**.
+
+### Could queries share the same index reads?
+
+[Nsight](docs/results/l4-ncu/README.md) showed 19.03 GB of DRAM reads and a 0.43% L2 hit rate for the original kernel at that point. Reordering the grid so adjacent queries worked on the same slice brought reads down to 622 MB. We then put 16 queries in one block. This **multi** kernel brought reads down to 576 MB and batch P50 from 7.26 to 2.36 ms. At k=10 and B=32, multi later won three rounds at both 1M and 2.5M.
+
+### How often should a block emit candidates?
+
+Next we used CuTe to fuse tiled matrix multiplication with local Top-K. **Single** writes a candidate list after each tile. **Dual** processes four tiles per block by default and combines their candidates before writing one list. That leaves about a quarter as many lists to merge across blocks. In the [fourth experiment](docs/results/l4-cutlass/README.md), dual had the lowest P50 at 42 of 72 points and single at 18.
+
+[Later profiling](docs/results/l4-followup/README.md) showed where dual saved time. At 1M, k=128 and B=32, both first kernels took about 3.4 ms, while subsequent merges fell from 0.911 to 0.200 ms. The cuBLAS matrix multiplication took only 2.457 ms, followed by 5.461 ms for selection and merging.
 
 ![First kernel and remaining GPU kernels from the round six Nsight captures](docs/results/l4-overview/kernels.svg)
 
-These are summed GPU kernel times. Multi-4 uses four queries per block. The first cuBLAS kernel performs GEMM alone. The next section times the full host call through result delivery.
+These are summed GPU kernel times. Multi-4 uses four queries per block. The first cuBLAS kernel performs matrix multiplication alone. The next section times the full host call through result delivery.
 
-**Small indexes need enough parallel blocks.** Moving from k=256 to 257 increases the rows covered by each dual block from 1,024 to 4,096. At N=37,003 this leaves just ten blocks along the row dimension. In the [scale experiments](docs/results/l4-scale/README.md) at k=512, cuBLAS won all three rounds at all six batch sizes for 10K and fell behind at all six for 100K. Adaptive therefore uses cuBLAS above k=256 for N≤50K and mostly single for smaller k. The 50K cutoff is an interpolation.
+### Why keep several paths?
 
-**Multi shares index reads for k=10.** At 1M and B=32, [grouping 16 queries per block](docs/results/l4-ncu/README.md) reduced first-kernel DRAM reads from 19.03 GB to 576 MB compared with one query per block. Multi also won [three rounds](docs/results/l4-followup/README.md) at both 1M and 2.5M for this batch size and k. For k=10, Adaptive uses multi when N&lt;500K or B≥24 and dual otherwise.
+Giving each dual block more work leaves fewer independent blocks. At N=37,003, moving from k=256 to 257 increases the rows per block from 1,024 to 4,096, leaving just ten blocks along the row dimension. In the [scale experiments](docs/results/l4-scale/README.md) at k=512, cuBLAS won all three rounds at all six batch sizes for 10K and fell behind at all six for 100K.
+
+Adaptive therefore uses **dual** for the general case, favors **single** on small indexes, uses **cuBLAS** for N≤50K and k>256, and often picks **multi** at k=10. The 50K cutoff is an interpolation. **Original** remains a benchmark baseline only. The serving example still defaults to multi.
+
+![Dispatch by N, k and actual B across multi, single, dual and cuBLAS](docs/results/l4-overview/policy.svg)
+
+Within each k group, the columns represent B=1–4, 5–23 and 24–32. Adjacent identical choices share a cell. For example, at N=100K and k=512, B=4 uses multi, B=8 uses dual and B=32 uses single. The engine sizes scratch space for all reachable batch sizes at construction and shares the index across paths.
 
 ## 3 · Measured results by index size
 
