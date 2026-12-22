@@ -1,30 +1,55 @@
-# BatchK — GPU Exact Vector Search & Top-K Optimization
+# BatchK — Exact GPU Vector Search and Adaptive Top-K
 
 English | [简体中文](README.zh-CN.md)
 
-BatchK studies exhaustive inner-product retrieval on one GPU. It measures how database traffic, a full score matrix and parallel Top-K selection affect latency as the index and query batch grow.
+BatchK scans a GPU-resident index and returns the k highest inner products for each query. **Adaptive chooses a path for each call using index size N, result count k and actual batch size B.** The same engine handles full and partial batches. The current policy targets NVIDIA L4, FP32 and D=128, with k=10–1024 and B=1–32.
 
-## Results on NVIDIA L4
+## 1 · How Adaptive selects a path
 
-D=128, FP32, B=32. Each cell shows **batch P50 in ms at k=128 / sampled process peak in MiB at k=1024**. The two measurements use separate runs and different k. BatchK latency is the median of three independent rounds. FAISS GPU FlatIP has one run per size with 30 timed searches. Both use host inputs and outputs, with different C++ and Python call overheads.
+The [selector](src/cuda_engine.hpp) uses fixed thresholds with no online benchmarking. **Dual** covers the general case, with exceptions for small indexes and k=10. Build with CUTLASS and request Adaptive explicitly. The serving example still defaults to multi.
 
-| N | Original Fusion | cuBLAS + Top-K | Multi | CuTe single | CuTe dual | FAISS GPU |
+```cpp
+batchk::Config cfg;
+cfg.k = 128;
+cfg.batch = 32;
+auto engine = batchk::cuda_engine(db, cfg, batchk::Selection::automatic,
+                                 batchk::Scoring::adaptive);
+```
+
+![Dispatch by N, k and actual B across multi, single, dual and cuBLAS](docs/results/l4-overview/policy.svg)
+
+Within each k group, the columns represent B=1–4, 5–23 and 24–32. Adjacent identical choices share a cell. For example, at N=100K and k=512, B=4 uses multi, B=8 uses dual and B=32 uses single. The engine sizes scratch space for all reachable batch sizes at construction and shares the index across paths.
+
+## 2 · Why these paths
+
+**Dual reduces merge work on large indexes.** Both single and dual fuse scoring with local Top-K to avoid writing a full N×B score matrix. Single emits candidates after each step. Dual accumulates four steps by default. In the [Nsight experiment](docs/results/l4-followup/README.md) at 1M, k=128 and B=32, both first kernels took about 3.4 ms. Dual cut subsequent merges from 0.911 to 0.200 ms. The cuBLAS GEMM took only 2.457 ms, followed by 5.461 ms for selection and merging.
+
+![First kernel and remaining GPU kernels from the round six Nsight captures](docs/results/l4-overview/kernels.svg)
+
+These are summed GPU kernel times. Multi-4 uses four queries per block. The first cuBLAS kernel performs GEMM alone. The next section times the full host call through result delivery.
+
+**Small indexes need enough parallel blocks.** Moving from k=256 to 257 increases the rows covered by each dual block from 1,024 to 4,096. At N=37,003 this leaves just ten blocks along the row dimension. In the [scale experiments](docs/results/l4-scale/README.md) at k=512, cuBLAS won all three rounds at all six batch sizes for 10K and fell behind at all six for 100K. Adaptive therefore uses cuBLAS above k=256 for N≤50K and mostly single for smaller k. The 50K cutoff is an interpolation.
+
+**Multi shares index reads for k=10.** At 1M and B=32, [grouping 16 queries per block](docs/results/l4-ncu/README.md) reduced first-kernel DRAM reads from 19.03 GB to 576 MB compared with one query per block. Multi also won [three rounds](docs/results/l4-followup/README.md) at both 1M and 2.5M for this batch size and k. For k=10, Adaptive uses multi when N&lt;500K or B≥24 and dual otherwise.
+
+## 3 · Measured results by index size
+
+**Batch P50 in milliseconds at a common operating point.** L4, D=128, k=128, B=32, one lane. Each size ran in three independent processes with five warm-ups and 20 timed calls per point. Each entry is the median of three P50s. Adaptive was timed separately.
+
+| N | Adaptive | dual | single | multi | cuBLAS + Top-K | original |
 |---:|---:|---:|---:|---:|---:|---:|
-| 100K | 1.581 / 280 | 1.000 / 302 | 0.910 / 280 | 0.573 / 280 | **0.518 / 252** | 0.570 / 1784 |
-| 1M | 65.769 / 1050 | 9.245 / 1182 | 8.415 / 1050 | 5.699 / 1050 | **4.839 / 774** | 5.812 / 2228 |
-| 2.5M | 175.662 / 2330 | 23.208 / 2644 | 21.166 / 2330 | 14.328 / 2330 | **12.726 / 1644** | 14.386 / 2966 |
+| 10K | **0.141** | 0.144 | 0.138 | 0.239 | 0.176 | 0.247 |
+| 100K | **0.516** | 0.511 | 0.583 | 0.915 | 0.994 | 1.543 |
+| 1M | **4.694** | 4.870 | 5.590 | 8.391 | 9.259 | 65.800 |
+| 2.5M | **12.498** | 12.630 | 14.011 | 21.184 | 23.163 | 175.715 |
 
-At k=1024 the latency ranking changes. At 2.5M, FAISS takes 18.433 ms and dual takes 25.594 ms while saving 1322 MiB. At k=10, multi wins all three BatchK rounds at B=32 on 1M and 2.5M. The [previous adaptive policy](docs/results/l4-followup/README.md) (`b4e4d56`) took 1.98× the cuBLAS time at N=37,003, k=512, B=7.
+**Full grid.** Across 36 configurations per size, Adaptive finished within 10% of the fastest fixed path in **140/144** cases. Counts from 10K to 2.5M were 34, 36, 34 and 36. The median ratio across configurations was 1.005 and P95 was 1.074. The largest ratio was 1.202× at N=1M, k=512, B=8.
 
-The [current opt-in policy](src/cuda_engine.hpp) selects cuBLAS FP32 + Top-K for N≤50,000 and k>256, including that regression case. The [six-path validation](docs/results/l4-adaptive/README.md) separates this known size from five new index sizes. Across 175 new configurations, Adaptive was within 10% of the fastest fixed path in 154 cases, single in 153 and dual in 107. The worst Adaptive ratio was 1.567×. The server still defaults to multi-query Fusion.
+![Adaptive latency gap to the fastest of five fixed paths across four sizes](docs/results/l4-overview/scale.svg)
 
-[Measurement details and Pareto chart](docs/results/l4-followup/README.md) · [P50, P95 and QPS](docs/results/l4-followup/summary.csv) · [Round winners](docs/results/l4-followup/winners.csv) · [Experiment index](docs/results/README.md)
+Each cell shows Adaptive latency divided by the lowest fixed latency at that point, minus one. Negative gaps can arise from independent timing variation. These sizes informed the policy. On [five separate validation sizes](docs/results/l4-adaptive/README.md), Adaptive and single had similar coverage, with 154 and 153 of 175 points within 10%, compared with 107 for dual. At N=70,001, k=257 and B=7, Adaptive chose dual and took 1.567× the time of multi, the fastest path.
 
-## GPU optimization
-
-1. **Reuse database loads across queries.** At 1M, B=32, k=10, grouping 16 queries and scheduling adjacent groups on the same stripe cut [DRAM reads](docs/results/l4-ncu/README.md) from 19.03 GB to 576 MB. Increasing BLOCK_B to 32 raised registers per thread from 80 to 144 and reduced active warp occupancy from 49.62% to 16.63%. Ideal fused intensity rises from 0.5 to 16 FLOP/byte for B=1…32, below the L4 FP32 roofline knee of 101. At k=128, B=32, the separate selection kernel after cuBLAS already takes 5.26 ms versus 2.46 ms for scoring.
-2. **Choose by k.** Repeated maximum reduction handles small lists. The [original sweep](docs/results/l4-k/README.md) places the radix crossover around k=16–20 depending on B. CuTe uses warp selection through 32, bitonic sorting and merging through 256, then CUB BlockRadixSort through 1024. Holding the radix algorithm and tile fixed, increasing k from 256 to 257 changes first-kernel time by less than 2% in the six tested configurations.
-3. **Fuse the epilogue.** Single emits candidates per tile. Dual combines four steps before emitting. Both avoid the full N×B score write and reread. At 1M, B=32, k=128 their profiled first kernels both take about 3.4 ms. Subsequent merges take 0.91 and 0.20 ms respectively. [Ablations and counters](docs/results/l4-followup/README.md) cover 2, 4 and 8 steps.
+[Protocol and figure generation](docs/results/l4-overview/README.md) · [All 144 points](docs/results/l4-overview/summary.csv) · [FAISS and memory comparisons](docs/results/l4-followup/README.md) · [Experiment index](docs/results/README.md)
 
 ## Serving and mixed workloads
 
@@ -39,7 +64,7 @@ make check
 export CUTLASS_HOME=/path/to/cutlass-4.2.1
 make build/sweep build/cuda_test build/l4_lanes serving
 build/cuda_test cutlass
-build/sweep 100000 128 20 cutlass 0 32
+build/sweep 100000 128 20 scale 0 32
 build/sweep 37003 128 20 validate 0 32
 bash tests/service.sh 2 32 2 50051 10
 bash tests/service.sh 2 32 2 50051 1024

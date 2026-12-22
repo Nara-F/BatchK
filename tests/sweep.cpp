@@ -113,13 +113,13 @@ static void tiles(const std::vector<Vector>& db,const std::vector<Vector>& queri
 }
 
 static void benchmark_cutlass(const std::vector<Vector>& db,const std::vector<Vector>& queries,
-                              const std::vector<Hits>& oracle,int runs,int round,int max_batch,bool stress,bool adaptive,bool heldout,bool validate) {
+                              const std::vector<Hits>& oracle,int runs,int round,int max_batch,bool stress,bool adaptive,bool heldout,bool validate,bool scale) {
     auto index=cuda_index(db);
     struct Variant { Scoring mode; const char* name; };
     std::vector<Variant> modes={{Scoring::fused,"original"},{Scoring::cublas,"cublas"},
         {Scoring::tiled,"multi"},{Scoring::cutlass,"single"},{Scoring::cutlass_dual,"dual"}};
     if (round<0 || max_batch<1 || max_batch>32) throw std::invalid_argument("invalid round or max batch");
-    if (validate) modes.push_back({Scoring::adaptive,"adaptive"});
+    if (validate || scale) modes.push_back({Scoring::adaptive,"adaptive"});
     if (heldout) modes={{Scoring::adaptive,"adaptive"},{Scoring::cublas,"cublas"},{Scoring::cutlass_dual,"dual"}};
     if (adaptive) modes={{Scoring::adaptive,"adaptive"}};
     auto shift=heldout ? round%3 : (round%modes.size())*2%modes.size();
@@ -205,7 +205,8 @@ int main(int argc,char** argv) try {
     bool adaptive=argc>4 && std::string(argv[4])=="adaptive";
     bool heldout=argc>4 && std::string(argv[4])=="heldout";
     bool validate=argc>4 && std::string(argv[4])=="validate";
-    bool sweep=validate || heldout || adaptive || (argc>4 && std::string(argv[4])=="cutlass");
+    bool scale=argc>4 && std::string(argv[4])=="scale";
+    bool sweep=scale || validate || heldout || adaptive || (argc>4 && std::string(argv[4])=="cutlass");
     int oracle_count=argc>6 && sweep ? std::stoi(argv[6]) : 32;
     if (oracle_count<1 || oracle_count>32) throw std::invalid_argument("invalid query count");
     for (int i=0;i<oracle_count;++i) fill(queries[i]);
@@ -224,7 +225,7 @@ int main(int argc,char** argv) try {
     if (sweep) {
         if (d!=128) throw std::invalid_argument("CUTLASS requires D=128");
         benchmark_cutlass(db,queries,oracle,runs,argc>5 ? std::stoi(argv[5]) : 0,
-                          oracle_count,argc>7 && std::string(argv[7])=="stress",adaptive,heldout,validate);
+                          oracle_count,argc>7 && std::string(argv[7])=="stress",adaptive,heldout,validate,scale);
         return 0;
     }
     if (argc>4 && std::string(argv[4])=="tiles") {

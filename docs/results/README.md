@@ -1,5 +1,7 @@
 # BatchK 实验索引
 
+[主 README 四规模复测](l4-overview/README.md) · [分派规则](l4-overview/policy.svg) · [内核耗时](l4-overview/kernels.svg) · [144 点耗时差](l4-overview/scale.svg)
+
 按实验顺序阅读。前两轮 CUDA 对照使用单张 L4、D=128 和单流常驻索引。B 表示本次调用实际包含的查询数，`BLOCK_B` 表示一个 CUDA 线程块同时处理的查询数。**前两轮的 Fusion 每块只处理一条查询。切换点仅适用于当轮实现。**
 
 | 顺序 | 实验问题 | 主要发现 | 查数据 |
