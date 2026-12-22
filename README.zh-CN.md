@@ -14,7 +14,9 @@ D=128，FP32，B=32。每格为 **k=128 时的整批 P50（ms） / k=1024 时的
 | 1M | 65.769 / 1050 | 9.245 / 1182 | 8.415 / 1050 | 5.699 / 1050 | **4.839 / 774** | 5.812 / 2228 |
 | 2.5M | 175.662 / 2330 | 23.208 / 2644 | 21.166 / 2330 | 14.328 / 2330 | **12.726 / 1644** | 14.386 / 2966 |
 
-k=1024 时延迟排序发生变化。2.5M 下 FAISS 用时 18.433 ms，dual 用时 25.594 ms，节省 1322 MiB。k=10、B=32 时，1M 和 2.5M 的三轮 BatchK 测试均由 multi 领先。可选的 [adaptive 策略](src/cuda_engine.hpp)在一个未调参测点（N=37,003、k=512、B=7）耗时达到 cuBLAS 的 1.98 倍。
+k=1024 时延迟排序发生变化。2.5M 下 FAISS 用时 18.433 ms，dual 用时 25.594 ms，节省 1322 MiB。k=10、B=32 时，1M 和 2.5M 的三轮 BatchK 测试均由 multi 领先。[旧版 adaptive](docs/results/l4-followup/README.md)（`b4e4d56`）在 N=37,003、k=512、B=7 时耗时达到 cuBLAS 的 1.98 倍。
+
+[当前可选策略](src/cuda_engine.hpp)在 N≤50,000 且 k>256 时使用 cuBLAS FP32 + Top-K，覆盖上述回归点。[六路径验证](docs/results/l4-adaptive/README.md)将这一已知规模和五个新规模分开评估。175 个新配置中，Adaptive、single、dual 分别有 154、153、107 点落在最快固定路径的 10% 以内。Adaptive 最差为 1.567 倍。服务仍默认使用多查询 Fusion。
 
 [测量方法与显存权衡图](docs/results/l4-followup/README.md) · [P50、P95 和 QPS](docs/results/l4-followup/summary.csv) · [逐轮胜者](docs/results/l4-followup/winners.csv) · [实验索引](docs/results/README.md)
 
@@ -38,7 +40,7 @@ export CUTLASS_HOME=/path/to/cutlass-4.2.1
 make build/sweep build/cuda_test build/l4_lanes serving
 build/cuda_test cutlass
 build/sweep 100000 128 20 cutlass 0 32
-build/sweep 37003 128 20 heldout 0 32
+build/sweep 37003 128 20 validate 0 32
 bash tests/service.sh 2 32 2 50051 10
 bash tests/service.sh 2 32 2 50051 1024
 # Nsight Compute 需要 GPU 性能计数器权限

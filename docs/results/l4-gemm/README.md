@@ -4,6 +4,12 @@
 
 [逐点加速比](speedup.md) · [各 k 切换点](crossovers.csv) · [双方延迟与吞吐](summary.csv)
 
+**在 30 个 k 上，cuBLAS 的持续反超点从 100K 的 B=16 提前到 1M 的 B=2。**
+
+![在 30 个 k 上，cuBLAS 的持续反超点从 100K 的 B=16 提前到 1M 的 B=2。](speedup.svg)
+
+蓝线横跨 1× 表示不同 k 的胜者不同。100K、B=2 时，只有 k=1023 的 P50 由 cuBLAS 领先。N=1M、B=2 时，30 个 k 的 P50 加速比都超过 1.6×。这里的 Fusion 每块只处理一条查询，新版对照见[下一轮实验](../l4-ncu/README.md)。
+
 ## 实验设置
 
 - 单张 NVIDIA L4，CUDA 13.2，cuBLAS 13.4.1.3，sm_89，单 lane。D=128，N 为 100K 与 1M。30 个 k 采样点，实际 batch 为 1、2、4、8、16、32。
@@ -39,3 +45,7 @@ python3 tests/summarize_gemm.py build/warm100k.csv build/compare1m.csv
 |1024|0.991|1.686|2.648|3.840|4.937|5.818|
 
 Fusion 的评分块覆盖一个 query 和 256 或 1024 行，维度方向顺序累加。N=1M、B=32、D=128 的数据库逻辑读取量为 16.384 GB，后续采集的实际 DRAM 流量见 [Nsight Compute 计数器](../l4-ncu/kernels.csv)。该实验不代表跨 query 复用的二维分块 Fusion 的性能。
+
+## 重绘图表
+
+在仓库根目录运行 `python3 tests/plot_early.py`。脚本使用 Python 标准库，从前三轮 CSV 重新生成 SVG，无需 GPU。

@@ -11,6 +11,8 @@ check:
 	PYTHONPATH=src python3 tests/test_replay.py
 	$(CXX) $(CXXFLAGS) -std=c++17 -Wall -Wextra -Werror -pthread -Isrc tests/runtime.cpp -o build/runtime_test
 	./build/runtime_test
+	$(CXX) $(CXXFLAGS) -std=c++17 -Wall -Wextra -Werror -pedantic -Isrc tests/policy.cpp -o build/policy
+	./build/policy </dev/null
 
 CUDA_HOME ?= /usr/local/cuda
 NVCC ?= $(CUDA_HOME)/bin/nvcc

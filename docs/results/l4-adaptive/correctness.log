@@ -1,0 +1,9 @@
+PASS: CUTLASS single/dual, K boundaries, ties and tail blocks
+PASS: shared index and adaptive batch dispatch N=20003
+PASS: shared index and adaptive batch dispatch N=70001
+PASS: fractional scores, duplicate IDs and near ties
+PASS: continuous FP32 scores, IDs and rank bounds
+PASS: tiled scoring, partial batches, row tails and ties
+PASS: CUDA N=10 D=7 queries=65
+PASS: CUDA N=517 D=7 queries=65
+PASS: CUDA N=100000 D=128 queries=65

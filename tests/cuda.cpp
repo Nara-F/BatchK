@@ -77,8 +77,8 @@ static void check_cutlass() {
     std::cout<<"PASS: CUTLASS single/dual, K boundaries, ties and tail blocks"<<std::endl;
 }
 
-static void check_adaptive() {
-    std::vector<Vector> db(20003,Vector(128)),queries(32,Vector(128));
+static void check_adaptive(int n) {
+    std::vector<Vector> db(n,Vector(128)),queries(32,Vector(128));
     std::mt19937 rng(1337);
     for (auto& r:db) for (auto& x:r) x=int(rng()%7)-3;
     Batch batch;
@@ -102,7 +102,7 @@ static void check_adaptive() {
                     throw std::runtime_error("adaptive scoring mismatch");
         }
     }
-    std::cout<<"PASS: shared index and adaptive batch dispatch\n";
+    std::cout<<"PASS: shared index and adaptive batch dispatch N="<<n<<"\n";
 }
 
 // Non-integral inputs with exactly representable sums and a one-ULP
@@ -187,7 +187,13 @@ static void check_continuous() {
 }
 
 int main(int argc,char** argv) {
-    if (argc==2 && std::string(argv[1])=="cutlass") { check_cutlass(); check_adaptive(); check_fractional(); check_continuous(); }
+    if (argc==2 && std::string(argv[1])=="cutlass") {
+        check_cutlass();
+        check_adaptive(20003);
+        check_adaptive(70001);
+        check_fractional();
+        check_continuous();
+    }
     check_tiles();
     std::mt19937 rng(42);
     for (int n : {10, 517, 100000}) {

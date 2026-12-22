@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 506" width="1120" height="506">
+<title>03   数据复用减少显存读取，分块宽度 16 的整批延迟最低</title><desc>L4   /   N = 1M   /   D = 128   /   B = 32   /   k = 10      两项指标均越低越好</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif">
+<text x="32" y="45" font-size="27" text-anchor="start" fill="#162941" font-weight="700">03   数据复用减少显存读取，分块宽度 16 的整批延迟最低</text>
+<text x="32" y="81" font-size="18" text-anchor="start" fill="#53667b" font-weight="400">L4   /   N = 1M   /   D = 128   /   B = 32   /   k = 10      两项指标均越低越好</text>
+<path d="M32.00,104 L1088.00,104" stroke="#d6e1ea" stroke-width="1"/>
+<text x="210" y="145" font-size="19" text-anchor="start" fill="#162941" font-weight="700">首个内核 DRAM 读取量（MB）</text>
+<path d="M210.00,163 L210.00,382" stroke="#d6e1ea" stroke-width="1"/>
+<text x="210.0" y="405" font-size="16" text-anchor="middle" fill="#53667b" font-weight="400">400</text>
+<path d="M276.99,163 L276.99,382" stroke="#d6e1ea" stroke-width="1"/>
+<text x="276.98814116184565" y="405" font-size="16" text-anchor="middle" fill="#53667b" font-weight="400">1,000</text>
+<path d="M378.34,163 L378.34,382" stroke="#d6e1ea" stroke-width="1"/>
+<text x="378.3372862793848" y="405" font-size="16" text-anchor="middle" fill="#53667b" font-weight="400">4,000</text>
+<path d="M496.00,163 L496.00,382" stroke="#d6e1ea" stroke-width="1"/>
+<text x="496.0" y="405" font-size="16" text-anchor="middle" fill="#53667b" font-weight="400">20,000</text>
+<text x="32" y="190" font-size="18" text-anchor="start" fill="#53667b" font-weight="700">原 Fusion</text>
+<circle cx="492.38" cy="184" r="6.5" fill="#53667b" stroke="white" stroke-width="1.5"/>
+<text x="608" y="190" font-size="18" text-anchor="end" fill="#53667b" font-weight="700">19,033.1</text>
+<text x="32" y="235" font-size="18" text-anchor="start" fill="#2864c4" font-weight="700">新网格 · 1</text>
+<circle cx="242.25" cy="229" r="6.5" fill="#2864c4" stroke="white" stroke-width="1.5"/>
+<text x="608" y="235" font-size="18" text-anchor="end" fill="#2864c4" font-weight="700">621.8</text>
+<text x="32" y="280" font-size="18" text-anchor="start" fill="#007965" font-weight="700">新网格 · 16</text>
+<circle cx="236.70" cy="274" r="6.5" fill="#007965" stroke="white" stroke-width="1.5"/>
+<text x="608" y="280" font-size="18" text-anchor="end" fill="#007965" font-weight="700">576.3</text>
+<text x="32" y="325" font-size="18" text-anchor="start" fill="#2864c4" font-weight="700">新网格 · 32</text>
+<circle cx="238.32" cy="319" r="6.5" fill="#2864c4" stroke="white" stroke-width="1.5"/>
+<text x="608" y="325" font-size="18" text-anchor="end" fill="#2864c4" font-weight="700">589.2</text>
+<text x="32" y="370" font-size="18" text-anchor="start" fill="#ae5700" font-weight="700">cuBLAS</text>
+<circle cx="236.49" cy="364" r="6.5" fill="#ae5700" stroke="white" stroke-width="1.5"/>
+<text x="608" y="370" font-size="18" text-anchor="end" fill="#ae5700" font-weight="700">574.7</text>
+<text x="676" y="145" font-size="19" text-anchor="start" fill="#162941" font-weight="700">整批 P50（ms）</text>
+<path d="M676.00,163 L676.00,382" stroke="#d6e1ea" stroke-width="1"/>
+<text x="676.0" y="405" font-size="16" text-anchor="middle" fill="#53667b" font-weight="400">2</text>
+<path d="M749.71,163 L749.71,382" stroke="#d6e1ea" stroke-width="1"/>
+<text x="749.7084372004427" y="405" font-size="16" text-anchor="middle" fill="#53667b" font-weight="400">5</text>
+<path d="M805.47,163 L805.47,382" stroke="#d6e1ea" stroke-width="1"/>
+<text x="805.4667174620656" y="405" font-size="16" text-anchor="middle" fill="#53667b" font-weight="400">10</text>
+<path d="M879.18,163 L879.18,382" stroke="#d6e1ea" stroke-width="1"/>
+<text x="879.1751546625084" y="405" font-size="16" text-anchor="middle" fill="#53667b" font-weight="400">25</text>
+<path d="M962.00,163 L962.00,382" stroke="#d6e1ea" stroke-width="1"/>
+<text x="962.0" y="405" font-size="16" text-anchor="middle" fill="#53667b" font-weight="400">70</text>
+<circle cx="956.56" cy="184" r="6.5" fill="#53667b" stroke="white" stroke-width="1.5"/>
+<text x="1074" y="190" font-size="18" text-anchor="end" fill="#53667b" font-weight="700">65.42</text>
+<circle cx="779.72" cy="229" r="6.5" fill="#2864c4" stroke="white" stroke-width="1.5"/>
+<text x="1074" y="235" font-size="18" text-anchor="end" fill="#2864c4" font-weight="700">7.26</text>
+<circle cx="689.40" cy="274" r="6.5" fill="#007965" stroke="white" stroke-width="1.5"/>
+<text x="1074" y="280" font-size="18" text-anchor="end" fill="#007965" font-weight="700">2.36</text>
+<circle cx="701.02" cy="319" r="6.5" fill="#2864c4" stroke="white" stroke-width="1.5"/>
+<text x="1074" y="325" font-size="18" text-anchor="end" fill="#2864c4" font-weight="700">2.73</text>
+<circle cx="763.54" cy="364" r="6.5" fill="#ae5700" stroke="white" stroke-width="1.5"/>
+<text x="1074" y="370" font-size="18" text-anchor="end" fill="#ae5700" font-weight="700">5.94</text>
+<path d="M32.00,425 L1088.00,425" stroke="#d6e1ea" stroke-width="1"/>
+<text x="32" y="457" font-size="16" text-anchor="start" fill="#162941" font-weight="400">两图为对数刻度。新网格后的数字是每块查询数。左图 cuBLAS 仅含 SGEMM，Fusion 包含局部选择。</text>
+<text x="32" y="485" font-size="16" text-anchor="start" fill="#53667b" font-weight="400">左图来自 Nsight Compute，右图来自关闭分析器后的整批计时，包含选择、归并和传输。</text>
+</g></svg>

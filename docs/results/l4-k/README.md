@@ -2,6 +2,12 @@
 
 [返回实验索引](../README.md)
 
+**k=16–20 是两种主路径的切换区间。**
+
+![k=16–20 是两种主路径的切换区间。](crossover.svg)
+
+以 B=1 为例，k=18 时至少一项未领先，k=19 和 20 时四项均领先。B=16、32 的起点虽然早到 k=16，但临界位置有些优势不足 1%，应在目标环境复测。
+
 N=100000，D=128，NVIDIA L4 72 W，驱动 620.70.10，CUDA 13.2.86，sm_89。
 每轮固定种子 42，使用整数向量，按批次同步调用 Engine::run，包含传输和主机结果构造，不含 RPC、排队和索引构建。
 每项预热 5 次，三轮轮换策略。全量每轮 50 次，k=14–20 另做三轮，每轮 100 次。每个指标独立取三轮中位数。
@@ -36,3 +42,7 @@ done
 python3 tests/summarize_sweep.py build/round?.csv > build/summary.csv
 python3 tests/summarize_sweep.py build/focus?.csv > build/refined.csv
 ```
+
+## 重绘图表
+
+在仓库根目录运行 `python3 tests/plot_early.py`。脚本使用 Python 标准库，从前三轮 CSV 重新生成 SVG，无需 GPU。

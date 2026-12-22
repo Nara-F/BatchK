@@ -10,22 +10,13 @@ enum class Scoring { fused, cublas, tiled, cutlass, cutlass_dual, adaptive };
 // L4 / D=128 heuristic. Only the sampled sizes are measured; the branch
 // boundaries are conservative interpolations, not hardware limits.
 inline Scoring l4_scoring(int n,int k,int batch) {
-    if (k==10) {
-        if (n>=1000000 && batch<=8) return Scoring::cutlass;
-        return Scoring::tiled;
-    }
-    if (n<=10000) {
-        if (k>256) return Scoring::cublas;
-        if (k==256 && batch>=16) return Scoring::cutlass_dual;
-        return Scoring::cutlass;
-    }
+    if (k==10)
+        return n<500000 || batch>=24 ? Scoring::tiled : Scoring::cutlass_dual;
+    if (n<=50000)
+        return k>256 ? Scoring::cublas : Scoring::cutlass;
     if (n<=100000) {
-        if (k>256) {
-            if (batch<=4) return Scoring::tiled;
-            if (batch>=24) return Scoring::cutlass;
-        }
-        if (k<=32 && batch<=2) return Scoring::cutlass;
-        if (k<=256 && batch==1) return Scoring::tiled;
+        if (k>256 && batch<=4) return Scoring::tiled;
+        if ((k>256 && batch>=24) || (k<=32 && batch<=4)) return Scoring::cutlass;
     }
     return Scoring::cutlass_dual;
 }

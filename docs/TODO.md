@@ -1,15 +1,25 @@
 # BatchK 交接与待办
 
-[六轮报告和数据索引](results/README.md) · [规模实验](results/l4-scale/README.md) · [构建说明](../README.md)
+[实验报告和数据索引](results/README.md) · [规模实验](results/l4-scale/README.md) · [构建说明](../README.md)
 
-## 本轮停在这里
+## 当前范围
 
 - 保留五条基线。原 Fusion、cuBLAS FP32 + Top-K、多查询 Fusion、CuTe 单层、CuTe 双层均可独立测试。后续每轮都保留严格 FP32 cuBLAS 对照。
 - 后续主线聚焦 **GPU 精确向量检索与 Top-K 算子优化（100K–2.5M 甜点区）**。Serving 调度降级为辅助验证层，保留现有固定 `50 µs` 攒批与类别优先策略（明确存在 Offline 饥饿风险与队列满拒绝边界），暂不投入复杂调度改造，也不触碰 16M 上限。
-- 服务默认使用多查询 Fusion。新策略 `Scoring::adaptive` 供启用 CUTLASS 的 D=128 引擎显式调用，依据 N、k 和实际 batch 选择执行路径，规则见 [l4_scoring](../src/cuda_engine.hpp)。它是 L4 上的试验性规则，不保证每个点的最优延迟。
+- 服务默认使用多查询 Fusion。可选策略 `Scoring::adaptive` 供启用 CUTLASS 的 D=128 引擎显式调用，依据 N、k 和实际 batch 选择执行路径，规则见 [l4_scoring](../src/cuda_engine.hpp)。它是 L4 上的试验性规则，不保证每个点的最优延迟。
 - 复现时使用 [原始数据和测量方法](results/l4-scale/README.md)。测试程序把索引构建、CPU 正确性校验、预热排除在同步调用计时之外。不要用该延迟推断线上 RPC 的排队和尾延迟。
 
-## 本轮完成记录
+## 第七轮 · 自适应策略验证
+
+[六路径验证与复现说明](results/l4-adaptive/README.md) · [策略实现](../src/cuda_engine.hpp) · [测试入口](../tests/sweep.cpp)
+
+- 第六轮 `b4e4d56` 的 adaptive 在 N=37,003、k=512、B=7 时选用 dual，P50 是 cuBLAS 的 1.981 倍。当前规则对 N≤50,000 且 k>256 选择 cuBLAS。N=37,003 仅用于回归检查，五个新规模用于评估泛化。
+- `validate` 将 adaptive 与五条固定基线同场比较，三轮轮换，每轮每项计时 20 次。D=128，k 取 10、24、96、256、257、512、1024，实际 B 取 1、3、7、16、29。检查实际调用延迟时应区分策略分派与独立计时波动。
+
+- 三轮实测在 175 个新配置中有 154 个落在逐点最快延迟的 10% 内，固定 single 为 153 个。旧回退点降到同场 cuBLAS 的 1.012 倍。
+- [ ] 如继续优化，先独立复核 50K–100K、k>256、中等 B 的并行度瓶颈。当前跨配置 P95 为 1.193 倍，最差为 1.567 倍。
+
+## 第六轮完成记录
 
 [第六轮报告、实测数据与复现步骤](results/l4-followup/README.md) · [英文](../README.md) · [简体中文](../README.zh-CN.md)
 

@@ -14,7 +14,9 @@ D=128, FP32, B=32. Each cell shows **batch P50 in ms at k=128 / sampled process 
 | 1M | 65.769 / 1050 | 9.245 / 1182 | 8.415 / 1050 | 5.699 / 1050 | **4.839 / 774** | 5.812 / 2228 |
 | 2.5M | 175.662 / 2330 | 23.208 / 2644 | 21.166 / 2330 | 14.328 / 2330 | **12.726 / 1644** | 14.386 / 2966 |
 
-At k=1024 the latency ranking changes. At 2.5M, FAISS takes 18.433 ms and dual takes 25.594 ms while saving 1322 MiB. At k=10, multi wins all three BatchK rounds at B=32 on 1M and 2.5M. The opt-in [adaptive policy](src/cuda_engine.hpp) takes 1.98× the cuBLAS time at one held-out point (N=37,003, k=512, B=7).
+At k=1024 the latency ranking changes. At 2.5M, FAISS takes 18.433 ms and dual takes 25.594 ms while saving 1322 MiB. At k=10, multi wins all three BatchK rounds at B=32 on 1M and 2.5M. The [previous adaptive policy](docs/results/l4-followup/README.md) (`b4e4d56`) took 1.98× the cuBLAS time at N=37,003, k=512, B=7.
+
+The [current opt-in policy](src/cuda_engine.hpp) selects cuBLAS FP32 + Top-K for N≤50,000 and k>256, including that regression case. The [six-path validation](docs/results/l4-adaptive/README.md) separates this known size from five new index sizes. Across 175 new configurations, Adaptive was within 10% of the fastest fixed path in 154 cases, single in 153 and dual in 107. The worst Adaptive ratio was 1.567×. The server still defaults to multi-query Fusion.
 
 [Measurement details and Pareto chart](docs/results/l4-followup/README.md) · [P50, P95 and QPS](docs/results/l4-followup/summary.csv) · [Round winners](docs/results/l4-followup/winners.csv) · [Experiment index](docs/results/README.md)
 
@@ -38,7 +40,7 @@ export CUTLASS_HOME=/path/to/cutlass-4.2.1
 make build/sweep build/cuda_test build/l4_lanes serving
 build/cuda_test cutlass
 build/sweep 100000 128 20 cutlass 0 32
-build/sweep 37003 128 20 heldout 0 32
+build/sweep 37003 128 20 validate 0 32
 bash tests/service.sh 2 32 2 50051 10
 bash tests/service.sh 2 32 2 50051 1024
 # Nsight Compute with GPU performance counter access

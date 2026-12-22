@@ -1,0 +1,298 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1030" height="668" viewBox="0 0 1030 668" font-family="sans-serif" fill="#16283d">
+<rect width="1030" height="668" fill="white"/>
+<text x="24" y="32" font-size="21" font-weight="bold">Adaptive · Selected path and P50 gap to best fixed path</text>
+<text x="24" y="59" font-size="15">D  dual     S  single     M  multi     C  cuBLAS      /      Columns = batch size      /      Rows = k</text>
+<rect x="24" y="78" width="20" height="14" fill="#e0f4ee"/><text x="50" y="90" font-size="14">≤5%</text>
+<rect x="148" y="78" width="20" height="14" fill="#d5e3fa"/><text x="174" y="90" font-size="14">5–10%</text>
+<rect x="272" y="78" width="20" height="14" fill="#ffe6bb"/><text x="298" y="90" font-size="14">10–20%</text>
+<rect x="396" y="78" width="20" height="14" fill="#ffb996"/><text x="422" y="90" font-size="14">20–40%</text>
+<rect x="520" y="78" width="20" height="14" fill="#993535"/><text x="546" y="90" font-size="14">>40%</text>
+<text x="27" y="127" font-weight="bold">N = 23,003</text>
+<text x="92" y="152" text-anchor="middle" font-size="13">1</text>
+<text x="146" y="152" text-anchor="middle" font-size="13">3</text>
+<text x="200" y="152" text-anchor="middle" font-size="13">7</text>
+<text x="254" y="152" text-anchor="middle" font-size="13">16</text>
+<text x="308" y="152" text-anchor="middle" font-size="13">29</text>
+<text x="58" y="179" text-anchor="end" font-size="13">10</text>
+<text x="58" y="208" text-anchor="end" font-size="13">24</text>
+<text x="58" y="237" text-anchor="end" font-size="13">96</text>
+<text x="58" y="266" text-anchor="end" font-size="13">256</text>
+<text x="58" y="295" text-anchor="end" font-size="13">257</text>
+<text x="58" y="324" text-anchor="end" font-size="13">512</text>
+<text x="58" y="353" text-anchor="end" font-size="13">1024</text>
+<rect x="65" y="160" width="52" height="27" rx="3" fill="#ffe6bb"/><text x="91" y="178" font-size="12" text-anchor="middle" fill="#14253f">M 13%</text>
+<rect x="119" y="160" width="52" height="27" rx="3" fill="#ffe6bb"/><text x="145" y="178" font-size="12" text-anchor="middle" fill="#14253f">M 11%</text>
+<rect x="173" y="160" width="52" height="27" rx="3" fill="#ffe6bb"/><text x="199" y="178" font-size="12" text-anchor="middle" fill="#14253f">M 11%</text>
+<rect x="227" y="160" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="253" y="178" font-size="12" text-anchor="middle" fill="#14253f">M -10%</text>
+<rect x="281" y="160" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="307" y="178" font-size="12" text-anchor="middle" fill="#14253f">M -17%</text>
+<rect x="65" y="189" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="91" y="207" font-size="12" text-anchor="middle" fill="#14253f">S -1%</text>
+<rect x="119" y="189" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="145" y="207" font-size="12" text-anchor="middle" fill="#14253f">S 0%</text>
+<rect x="173" y="189" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="199" y="207" font-size="12" text-anchor="middle" fill="#14253f">S 2%</text>
+<rect x="227" y="189" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="253" y="207" font-size="12" text-anchor="middle" fill="#14253f">S 2%</text>
+<rect x="281" y="189" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="307" y="207" font-size="12" text-anchor="middle" fill="#14253f">S -1%</text>
+<rect x="65" y="218" width="52" height="27" rx="3" fill="#ffe6bb"/><text x="91" y="236" font-size="12" text-anchor="middle" fill="#14253f">S 17%</text>
+<rect x="119" y="218" width="52" height="27" rx="3" fill="#ffe6bb"/><text x="145" y="236" font-size="12" text-anchor="middle" fill="#14253f">S 17%</text>
+<rect x="173" y="218" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="199" y="236" font-size="12" text-anchor="middle" fill="#14253f">S 1%</text>
+<rect x="227" y="218" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="253" y="236" font-size="12" text-anchor="middle" fill="#14253f">S 3%</text>
+<rect x="281" y="218" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="307" y="236" font-size="12" text-anchor="middle" fill="#14253f">S 4%</text>
+<rect x="65" y="247" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="91" y="265" font-size="12" text-anchor="middle" fill="#14253f">S -14%</text>
+<rect x="119" y="247" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="145" y="265" font-size="12" text-anchor="middle" fill="#14253f">S 1%</text>
+<rect x="173" y="247" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="199" y="265" font-size="12" text-anchor="middle" fill="#14253f">S 0%</text>
+<rect x="227" y="247" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="253" y="265" font-size="12" text-anchor="middle" fill="#14253f">S 0%</text>
+<rect x="281" y="247" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="307" y="265" font-size="12" text-anchor="middle" fill="#14253f">S 1%</text>
+<rect x="65" y="276" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="91" y="294" font-size="12" text-anchor="middle" fill="#14253f">C -8%</text>
+<rect x="119" y="276" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="145" y="294" font-size="12" text-anchor="middle" fill="#14253f">C -3%</text>
+<rect x="173" y="276" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="199" y="294" font-size="12" text-anchor="middle" fill="#14253f">C 0%</text>
+<rect x="227" y="276" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="253" y="294" font-size="12" text-anchor="middle" fill="#14253f">C 2%</text>
+<rect x="281" y="276" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="307" y="294" font-size="12" text-anchor="middle" fill="#14253f">C 1%</text>
+<rect x="65" y="305" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="91" y="323" font-size="12" text-anchor="middle" fill="#14253f">C 1%</text>
+<rect x="119" y="305" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="145" y="323" font-size="12" text-anchor="middle" fill="#14253f">C -1%</text>
+<rect x="173" y="305" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="199" y="323" font-size="12" text-anchor="middle" fill="#14253f">C 1%</text>
+<rect x="227" y="305" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="253" y="323" font-size="12" text-anchor="middle" fill="#14253f">C 0%</text>
+<rect x="281" y="305" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="307" y="323" font-size="12" text-anchor="middle" fill="#14253f">C 0%</text>
+<rect x="65" y="334" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="91" y="352" font-size="12" text-anchor="middle" fill="#14253f">C -8%</text>
+<rect x="119" y="334" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="145" y="352" font-size="12" text-anchor="middle" fill="#14253f">C 0%</text>
+<rect x="173" y="334" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="199" y="352" font-size="12" text-anchor="middle" fill="#14253f">C 1%</text>
+<rect x="227" y="334" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="253" y="352" font-size="12" text-anchor="middle" fill="#14253f">C 1%</text>
+<rect x="281" y="334" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="307" y="352" font-size="12" text-anchor="middle" fill="#14253f">C -1%</text>
+<text x="365" y="127" font-weight="bold">N = 70,001</text>
+<text x="430" y="152" text-anchor="middle" font-size="13">1</text>
+<text x="484" y="152" text-anchor="middle" font-size="13">3</text>
+<text x="538" y="152" text-anchor="middle" font-size="13">7</text>
+<text x="592" y="152" text-anchor="middle" font-size="13">16</text>
+<text x="646" y="152" text-anchor="middle" font-size="13">29</text>
+<text x="396" y="179" text-anchor="end" font-size="13">10</text>
+<text x="396" y="208" text-anchor="end" font-size="13">24</text>
+<text x="396" y="237" text-anchor="end" font-size="13">96</text>
+<text x="396" y="266" text-anchor="end" font-size="13">256</text>
+<text x="396" y="295" text-anchor="end" font-size="13">257</text>
+<text x="396" y="324" text-anchor="end" font-size="13">512</text>
+<text x="396" y="353" text-anchor="end" font-size="13">1024</text>
+<rect x="403" y="160" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="429" y="178" font-size="12" text-anchor="middle" fill="#14253f">M 1%</text>
+<rect x="457" y="160" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="483" y="178" font-size="12" text-anchor="middle" fill="#14253f">M 1%</text>
+<rect x="511" y="160" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="537" y="178" font-size="12" text-anchor="middle" fill="#14253f">M 0%</text>
+<rect x="565" y="160" width="52" height="27" rx="3" fill="#d5e3fa"/><text x="591" y="178" font-size="12" text-anchor="middle" fill="#14253f">M 7%</text>
+<rect x="619" y="160" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="645" y="178" font-size="12" text-anchor="middle" fill="#14253f">M 1%</text>
+<rect x="403" y="189" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="429" y="207" font-size="12" text-anchor="middle" fill="#14253f">S -2%</text>
+<rect x="457" y="189" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="483" y="207" font-size="12" text-anchor="middle" fill="#14253f">S -2%</text>
+<rect x="511" y="189" width="52" height="27" rx="3" fill="#ffe6bb"/><text x="537" y="207" font-size="12" text-anchor="middle" fill="#14253f">D 19%</text>
+<rect x="565" y="189" width="52" height="27" rx="3" fill="#d5e3fa"/><text x="591" y="207" font-size="12" text-anchor="middle" fill="#14253f">D 8%</text>
+<rect x="619" y="189" width="52" height="27" rx="3" fill="#d5e3fa"/><text x="645" y="207" font-size="12" text-anchor="middle" fill="#14253f">D 10%</text>
+<rect x="403" y="218" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="429" y="236" font-size="12" text-anchor="middle" fill="#14253f">D 4%</text>
+<rect x="457" y="218" width="52" height="27" rx="3" fill="#d5e3fa"/><text x="483" y="236" font-size="12" text-anchor="middle" fill="#14253f">D 10%</text>
+<rect x="511" y="218" width="52" height="27" rx="3" fill="#d5e3fa"/><text x="537" y="236" font-size="12" text-anchor="middle" fill="#14253f">D 8%</text>
+<rect x="565" y="218" width="52" height="27" rx="3" fill="#ffe6bb"/><text x="591" y="236" font-size="12" text-anchor="middle" fill="#14253f">D 11%</text>
+<rect x="619" y="218" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="645" y="236" font-size="12" text-anchor="middle" fill="#14253f">D 5%</text>
+<rect x="403" y="247" width="52" height="27" rx="3" fill="#ffe6bb"/><text x="429" y="265" font-size="12" text-anchor="middle" fill="#14253f">D 16%</text>
+<rect x="457" y="247" width="52" height="27" rx="3" fill="#d5e3fa"/><text x="483" y="265" font-size="12" text-anchor="middle" fill="#14253f">D 9%</text>
+<rect x="511" y="247" width="52" height="27" rx="3" fill="#d5e3fa"/><text x="537" y="265" font-size="12" text-anchor="middle" fill="#14253f">D 9%</text>
+<rect x="565" y="247" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="591" y="265" font-size="12" text-anchor="middle" fill="#14253f">D 1%</text>
+<rect x="619" y="247" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="645" y="265" font-size="12" text-anchor="middle" fill="#14253f">D -2%</text>
+<rect x="403" y="276" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="429" y="294" font-size="12" text-anchor="middle" fill="#14253f">M 3%</text>
+<rect x="457" y="276" width="52" height="27" rx="3" fill="#d5e3fa"/><text x="483" y="294" font-size="12" text-anchor="middle" fill="#14253f">M 7%</text>
+<rect x="511" y="276" width="52" height="27" rx="3" fill="#993535"/><text x="537" y="294" font-size="12" text-anchor="middle" fill="white">D 57%</text>
+<rect x="565" y="276" width="52" height="27" rx="3" fill="#993535"/><text x="591" y="294" font-size="12" text-anchor="middle" fill="white">D 41%</text>
+<rect x="619" y="276" width="52" height="27" rx="3" fill="#d5e3fa"/><text x="645" y="294" font-size="12" text-anchor="middle" fill="#14253f">S 6%</text>
+<rect x="403" y="305" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="429" y="323" font-size="12" text-anchor="middle" fill="#14253f">M 2%</text>
+<rect x="457" y="305" width="52" height="27" rx="3" fill="#d5e3fa"/><text x="483" y="323" font-size="12" text-anchor="middle" fill="#14253f">M 8%</text>
+<rect x="511" y="305" width="52" height="27" rx="3" fill="#993535"/><text x="537" y="323" font-size="12" text-anchor="middle" fill="white">D 52%</text>
+<rect x="565" y="305" width="52" height="27" rx="3" fill="#993535"/><text x="591" y="323" font-size="12" text-anchor="middle" fill="white">D 40%</text>
+<rect x="619" y="305" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="645" y="323" font-size="12" text-anchor="middle" fill="#14253f">S 1%</text>
+<rect x="403" y="334" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="429" y="352" font-size="12" text-anchor="middle" fill="#14253f">M 0%</text>
+<rect x="457" y="334" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="483" y="352" font-size="12" text-anchor="middle" fill="#14253f">M 5%</text>
+<rect x="511" y="334" width="52" height="27" rx="3" fill="#ffb996"/><text x="537" y="352" font-size="12" text-anchor="middle" fill="#14253f">D 36%</text>
+<rect x="565" y="334" width="52" height="27" rx="3" fill="#ffb996"/><text x="591" y="352" font-size="12" text-anchor="middle" fill="#14253f">D 33%</text>
+<rect x="619" y="334" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="645" y="352" font-size="12" text-anchor="middle" fill="#14253f">S 0%</text>
+<text x="703" y="127" font-weight="bold">N = 180,001</text>
+<text x="768" y="152" text-anchor="middle" font-size="13">1</text>
+<text x="822" y="152" text-anchor="middle" font-size="13">3</text>
+<text x="876" y="152" text-anchor="middle" font-size="13">7</text>
+<text x="930" y="152" text-anchor="middle" font-size="13">16</text>
+<text x="984" y="152" text-anchor="middle" font-size="13">29</text>
+<text x="734" y="179" text-anchor="end" font-size="13">10</text>
+<text x="734" y="208" text-anchor="end" font-size="13">24</text>
+<text x="734" y="237" text-anchor="end" font-size="13">96</text>
+<text x="734" y="266" text-anchor="end" font-size="13">256</text>
+<text x="734" y="295" text-anchor="end" font-size="13">257</text>
+<text x="734" y="324" text-anchor="end" font-size="13">512</text>
+<text x="734" y="353" text-anchor="end" font-size="13">1024</text>
+<rect x="741" y="160" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="767" y="178" font-size="12" text-anchor="middle" fill="#14253f">M 3%</text>
+<rect x="795" y="160" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="821" y="178" font-size="12" text-anchor="middle" fill="#14253f">M 0%</text>
+<rect x="849" y="160" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="875" y="178" font-size="12" text-anchor="middle" fill="#14253f">M 0%</text>
+<rect x="903" y="160" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="929" y="178" font-size="12" text-anchor="middle" fill="#14253f">M 0%</text>
+<rect x="957" y="160" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="983" y="178" font-size="12" text-anchor="middle" fill="#14253f">M 1%</text>
+<rect x="741" y="189" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="767" y="207" font-size="12" text-anchor="middle" fill="#14253f">D -2%</text>
+<rect x="795" y="189" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="821" y="207" font-size="12" text-anchor="middle" fill="#14253f">D 1%</text>
+<rect x="849" y="189" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="875" y="207" font-size="12" text-anchor="middle" fill="#14253f">D 0%</text>
+<rect x="903" y="189" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="929" y="207" font-size="12" text-anchor="middle" fill="#14253f">D 1%</text>
+<rect x="957" y="189" width="52" height="27" rx="3" fill="#d5e3fa"/><text x="983" y="207" font-size="12" text-anchor="middle" fill="#14253f">D 5%</text>
+<rect x="741" y="218" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="767" y="236" font-size="12" text-anchor="middle" fill="#14253f">D 1%</text>
+<rect x="795" y="218" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="821" y="236" font-size="12" text-anchor="middle" fill="#14253f">D -1%</text>
+<rect x="849" y="218" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="875" y="236" font-size="12" text-anchor="middle" fill="#14253f">D -3%</text>
+<rect x="903" y="218" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="929" y="236" font-size="12" text-anchor="middle" fill="#14253f">D -1%</text>
+<rect x="957" y="218" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="983" y="236" font-size="12" text-anchor="middle" fill="#14253f">D -1%</text>
+<rect x="741" y="247" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="767" y="265" font-size="12" text-anchor="middle" fill="#14253f">D 0%</text>
+<rect x="795" y="247" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="821" y="265" font-size="12" text-anchor="middle" fill="#14253f">D 0%</text>
+<rect x="849" y="247" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="875" y="265" font-size="12" text-anchor="middle" fill="#14253f">D 0%</text>
+<rect x="903" y="247" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="929" y="265" font-size="12" text-anchor="middle" fill="#14253f">D 1%</text>
+<rect x="957" y="247" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="983" y="265" font-size="12" text-anchor="middle" fill="#14253f">D 0%</text>
+<rect x="741" y="276" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="767" y="294" font-size="12" text-anchor="middle" fill="#14253f">D -3%</text>
+<rect x="795" y="276" width="52" height="27" rx="3" fill="#d5e3fa"/><text x="821" y="294" font-size="12" text-anchor="middle" fill="#14253f">D 5%</text>
+<rect x="849" y="276" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="875" y="294" font-size="12" text-anchor="middle" fill="#14253f">D -2%</text>
+<rect x="903" y="276" width="52" height="27" rx="3" fill="#ffb996"/><text x="929" y="294" font-size="12" text-anchor="middle" fill="#14253f">D 22%</text>
+<rect x="957" y="276" width="52" height="27" rx="3" fill="#ffe6bb"/><text x="983" y="294" font-size="12" text-anchor="middle" fill="#14253f">D 11%</text>
+<rect x="741" y="305" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="767" y="323" font-size="12" text-anchor="middle" fill="#14253f">D -2%</text>
+<rect x="795" y="305" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="821" y="323" font-size="12" text-anchor="middle" fill="#14253f">D 5%</text>
+<rect x="849" y="305" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="875" y="323" font-size="12" text-anchor="middle" fill="#14253f">D -2%</text>
+<rect x="903" y="305" width="52" height="27" rx="3" fill="#ffe6bb"/><text x="929" y="323" font-size="12" text-anchor="middle" fill="#14253f">D 19%</text>
+<rect x="957" y="305" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="983" y="323" font-size="12" text-anchor="middle" fill="#14253f">D 3%</text>
+<rect x="741" y="334" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="767" y="352" font-size="12" text-anchor="middle" fill="#14253f">D -4%</text>
+<rect x="795" y="334" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="821" y="352" font-size="12" text-anchor="middle" fill="#14253f">D 5%</text>
+<rect x="849" y="334" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="875" y="352" font-size="12" text-anchor="middle" fill="#14253f">D 0%</text>
+<rect x="903" y="334" width="52" height="27" rx="3" fill="#ffe6bb"/><text x="929" y="352" font-size="12" text-anchor="middle" fill="#14253f">D 16%</text>
+<rect x="957" y="334" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="983" y="352" font-size="12" text-anchor="middle" fill="#14253f">D -1%</text>
+<text x="27" y="402" font-weight="bold">N = 680,003</text>
+<text x="92" y="427" text-anchor="middle" font-size="13">1</text>
+<text x="146" y="427" text-anchor="middle" font-size="13">3</text>
+<text x="200" y="427" text-anchor="middle" font-size="13">7</text>
+<text x="254" y="427" text-anchor="middle" font-size="13">16</text>
+<text x="308" y="427" text-anchor="middle" font-size="13">29</text>
+<text x="58" y="454" text-anchor="end" font-size="13">10</text>
+<text x="58" y="483" text-anchor="end" font-size="13">24</text>
+<text x="58" y="512" text-anchor="end" font-size="13">96</text>
+<text x="58" y="541" text-anchor="end" font-size="13">256</text>
+<text x="58" y="570" text-anchor="end" font-size="13">257</text>
+<text x="58" y="599" text-anchor="end" font-size="13">512</text>
+<text x="58" y="628" text-anchor="end" font-size="13">1024</text>
+<rect x="65" y="435" width="52" height="27" rx="3" fill="#d5e3fa"/><text x="91" y="453" font-size="12" text-anchor="middle" fill="#14253f">D 7%</text>
+<rect x="119" y="435" width="52" height="27" rx="3" fill="#d5e3fa"/><text x="145" y="453" font-size="12" text-anchor="middle" fill="#14253f">D 7%</text>
+<rect x="173" y="435" width="52" height="27" rx="3" fill="#d5e3fa"/><text x="199" y="453" font-size="12" text-anchor="middle" fill="#14253f">D 5%</text>
+<rect x="227" y="435" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="253" y="453" font-size="12" text-anchor="middle" fill="#14253f">D 2%</text>
+<rect x="281" y="435" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="307" y="453" font-size="12" text-anchor="middle" fill="#14253f">M 0%</text>
+<rect x="65" y="464" width="52" height="27" rx="3" fill="#d5e3fa"/><text x="91" y="482" font-size="12" text-anchor="middle" fill="#14253f">D 8%</text>
+<rect x="119" y="464" width="52" height="27" rx="3" fill="#d5e3fa"/><text x="145" y="482" font-size="12" text-anchor="middle" fill="#14253f">D 8%</text>
+<rect x="173" y="464" width="52" height="27" rx="3" fill="#d5e3fa"/><text x="199" y="482" font-size="12" text-anchor="middle" fill="#14253f">D 6%</text>
+<rect x="227" y="464" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="253" y="482" font-size="12" text-anchor="middle" fill="#14253f">D -1%</text>
+<rect x="281" y="464" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="307" y="482" font-size="12" text-anchor="middle" fill="#14253f">D -4%</text>
+<rect x="65" y="493" width="52" height="27" rx="3" fill="#d5e3fa"/><text x="91" y="511" font-size="12" text-anchor="middle" fill="#14253f">D 6%</text>
+<rect x="119" y="493" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="145" y="511" font-size="12" text-anchor="middle" fill="#14253f">D 1%</text>
+<rect x="173" y="493" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="199" y="511" font-size="12" text-anchor="middle" fill="#14253f">D -1%</text>
+<rect x="227" y="493" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="253" y="511" font-size="12" text-anchor="middle" fill="#14253f">D -1%</text>
+<rect x="281" y="493" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="307" y="511" font-size="12" text-anchor="middle" fill="#14253f">D 2%</text>
+<rect x="65" y="522" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="91" y="540" font-size="12" text-anchor="middle" fill="#14253f">D 3%</text>
+<rect x="119" y="522" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="145" y="540" font-size="12" text-anchor="middle" fill="#14253f">D 1%</text>
+<rect x="173" y="522" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="199" y="540" font-size="12" text-anchor="middle" fill="#14253f">D 1%</text>
+<rect x="227" y="522" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="253" y="540" font-size="12" text-anchor="middle" fill="#14253f">D 0%</text>
+<rect x="281" y="522" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="307" y="540" font-size="12" text-anchor="middle" fill="#14253f">D 1%</text>
+<rect x="65" y="551" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="91" y="569" font-size="12" text-anchor="middle" fill="#14253f">D 1%</text>
+<rect x="119" y="551" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="145" y="569" font-size="12" text-anchor="middle" fill="#14253f">D 1%</text>
+<rect x="173" y="551" width="52" height="27" rx="3" fill="#ffe6bb"/><text x="199" y="569" font-size="12" text-anchor="middle" fill="#14253f">D 15%</text>
+<rect x="227" y="551" width="52" height="27" rx="3" fill="#d5e3fa"/><text x="253" y="569" font-size="12" text-anchor="middle" fill="#14253f">D 6%</text>
+<rect x="281" y="551" width="52" height="27" rx="3" fill="#d5e3fa"/><text x="307" y="569" font-size="12" text-anchor="middle" fill="#14253f">D 5%</text>
+<rect x="65" y="580" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="91" y="598" font-size="12" text-anchor="middle" fill="#14253f">D 1%</text>
+<rect x="119" y="580" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="145" y="598" font-size="12" text-anchor="middle" fill="#14253f">D 0%</text>
+<rect x="173" y="580" width="52" height="27" rx="3" fill="#ffe6bb"/><text x="199" y="598" font-size="12" text-anchor="middle" fill="#14253f">D 12%</text>
+<rect x="227" y="580" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="253" y="598" font-size="12" text-anchor="middle" fill="#14253f">D 2%</text>
+<rect x="281" y="580" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="307" y="598" font-size="12" text-anchor="middle" fill="#14253f">D 1%</text>
+<rect x="65" y="609" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="91" y="627" font-size="12" text-anchor="middle" fill="#14253f">D -1%</text>
+<rect x="119" y="609" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="145" y="627" font-size="12" text-anchor="middle" fill="#14253f">D 0%</text>
+<rect x="173" y="609" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="199" y="627" font-size="12" text-anchor="middle" fill="#14253f">D 4%</text>
+<rect x="227" y="609" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="253" y="627" font-size="12" text-anchor="middle" fill="#14253f">D 2%</text>
+<rect x="281" y="609" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="307" y="627" font-size="12" text-anchor="middle" fill="#14253f">D 0%</text>
+<text x="365" y="402" font-weight="bold">N = 1,500,001</text>
+<text x="430" y="427" text-anchor="middle" font-size="13">1</text>
+<text x="484" y="427" text-anchor="middle" font-size="13">3</text>
+<text x="538" y="427" text-anchor="middle" font-size="13">7</text>
+<text x="592" y="427" text-anchor="middle" font-size="13">16</text>
+<text x="646" y="427" text-anchor="middle" font-size="13">29</text>
+<text x="396" y="454" text-anchor="end" font-size="13">10</text>
+<text x="396" y="483" text-anchor="end" font-size="13">24</text>
+<text x="396" y="512" text-anchor="end" font-size="13">96</text>
+<text x="396" y="541" text-anchor="end" font-size="13">256</text>
+<text x="396" y="570" text-anchor="end" font-size="13">257</text>
+<text x="396" y="599" text-anchor="end" font-size="13">512</text>
+<text x="396" y="628" text-anchor="end" font-size="13">1024</text>
+<rect x="403" y="435" width="52" height="27" rx="3" fill="#d5e3fa"/><text x="429" y="453" font-size="12" text-anchor="middle" fill="#14253f">D 7%</text>
+<rect x="457" y="435" width="52" height="27" rx="3" fill="#d5e3fa"/><text x="483" y="453" font-size="12" text-anchor="middle" fill="#14253f">D 7%</text>
+<rect x="511" y="435" width="52" height="27" rx="3" fill="#d5e3fa"/><text x="537" y="453" font-size="12" text-anchor="middle" fill="#14253f">D 5%</text>
+<rect x="565" y="435" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="591" y="453" font-size="12" text-anchor="middle" fill="#14253f">D 2%</text>
+<rect x="619" y="435" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="645" y="453" font-size="12" text-anchor="middle" fill="#14253f">M 0%</text>
+<rect x="403" y="464" width="52" height="27" rx="3" fill="#d5e3fa"/><text x="429" y="482" font-size="12" text-anchor="middle" fill="#14253f">D 7%</text>
+<rect x="457" y="464" width="52" height="27" rx="3" fill="#d5e3fa"/><text x="483" y="482" font-size="12" text-anchor="middle" fill="#14253f">D 7%</text>
+<rect x="511" y="464" width="52" height="27" rx="3" fill="#d5e3fa"/><text x="537" y="482" font-size="12" text-anchor="middle" fill="#14253f">D 6%</text>
+<rect x="565" y="464" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="591" y="482" font-size="12" text-anchor="middle" fill="#14253f">D -1%</text>
+<rect x="619" y="464" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="645" y="482" font-size="12" text-anchor="middle" fill="#14253f">D 4%</text>
+<rect x="403" y="493" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="429" y="511" font-size="12" text-anchor="middle" fill="#14253f">D 2%</text>
+<rect x="457" y="493" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="483" y="511" font-size="12" text-anchor="middle" fill="#14253f">D 0%</text>
+<rect x="511" y="493" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="537" y="511" font-size="12" text-anchor="middle" fill="#14253f">D 0%</text>
+<rect x="565" y="493" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="591" y="511" font-size="12" text-anchor="middle" fill="#14253f">D -1%</text>
+<rect x="619" y="493" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="645" y="511" font-size="12" text-anchor="middle" fill="#14253f">D 3%</text>
+<rect x="403" y="522" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="429" y="540" font-size="12" text-anchor="middle" fill="#14253f">D 0%</text>
+<rect x="457" y="522" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="483" y="540" font-size="12" text-anchor="middle" fill="#14253f">D 0%</text>
+<rect x="511" y="522" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="537" y="540" font-size="12" text-anchor="middle" fill="#14253f">D 0%</text>
+<rect x="565" y="522" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="591" y="540" font-size="12" text-anchor="middle" fill="#14253f">D 2%</text>
+<rect x="619" y="522" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="645" y="540" font-size="12" text-anchor="middle" fill="#14253f">D 4%</text>
+<rect x="403" y="551" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="429" y="569" font-size="12" text-anchor="middle" fill="#14253f">D 2%</text>
+<rect x="457" y="551" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="483" y="569" font-size="12" text-anchor="middle" fill="#14253f">D 0%</text>
+<rect x="511" y="551" width="52" height="27" rx="3" fill="#ffe6bb"/><text x="537" y="569" font-size="12" text-anchor="middle" fill="#14253f">D 13%</text>
+<rect x="565" y="551" width="52" height="27" rx="3" fill="#d5e3fa"/><text x="591" y="569" font-size="12" text-anchor="middle" fill="#14253f">D 9%</text>
+<rect x="619" y="551" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="645" y="569" font-size="12" text-anchor="middle" fill="#14253f">D 3%</text>
+<rect x="403" y="580" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="429" y="598" font-size="12" text-anchor="middle" fill="#14253f">D 2%</text>
+<rect x="457" y="580" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="483" y="598" font-size="12" text-anchor="middle" fill="#14253f">D 0%</text>
+<rect x="511" y="580" width="52" height="27" rx="3" fill="#d5e3fa"/><text x="537" y="598" font-size="12" text-anchor="middle" fill="#14253f">D 9%</text>
+<rect x="565" y="580" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="591" y="598" font-size="12" text-anchor="middle" fill="#14253f">D 3%</text>
+<rect x="619" y="580" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="645" y="598" font-size="12" text-anchor="middle" fill="#14253f">D 0%</text>
+<rect x="403" y="609" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="429" y="627" font-size="12" text-anchor="middle" fill="#14253f">D 0%</text>
+<rect x="457" y="609" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="483" y="627" font-size="12" text-anchor="middle" fill="#14253f">D 0%</text>
+<rect x="511" y="609" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="537" y="627" font-size="12" text-anchor="middle" fill="#14253f">D 1%</text>
+<rect x="565" y="609" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="591" y="627" font-size="12" text-anchor="middle" fill="#14253f">D 0%</text>
+<rect x="619" y="609" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="645" y="627" font-size="12" text-anchor="middle" fill="#14253f">D 0%</text>
+<text x="703" y="402" font-weight="bold">N = 37,003 · regression</text>
+<text x="768" y="427" text-anchor="middle" font-size="13">1</text>
+<text x="822" y="427" text-anchor="middle" font-size="13">3</text>
+<text x="876" y="427" text-anchor="middle" font-size="13">7</text>
+<text x="930" y="427" text-anchor="middle" font-size="13">16</text>
+<text x="984" y="427" text-anchor="middle" font-size="13">29</text>
+<text x="734" y="454" text-anchor="end" font-size="13">10</text>
+<text x="734" y="483" text-anchor="end" font-size="13">24</text>
+<text x="734" y="512" text-anchor="end" font-size="13">96</text>
+<text x="734" y="541" text-anchor="end" font-size="13">256</text>
+<text x="734" y="570" text-anchor="end" font-size="13">257</text>
+<text x="734" y="599" text-anchor="end" font-size="13">512</text>
+<text x="734" y="628" text-anchor="end" font-size="13">1024</text>
+<rect x="741" y="435" width="52" height="27" rx="3" fill="#ffe6bb"/><text x="767" y="453" font-size="12" text-anchor="middle" fill="#14253f">M 11%</text>
+<rect x="795" y="435" width="52" height="27" rx="3" fill="#ffe6bb"/><text x="821" y="453" font-size="12" text-anchor="middle" fill="#14253f">M 12%</text>
+<rect x="849" y="435" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="875" y="453" font-size="12" text-anchor="middle" fill="#14253f">M 0%</text>
+<rect x="903" y="435" width="52" height="27" rx="3" fill="#d5e3fa"/><text x="929" y="453" font-size="12" text-anchor="middle" fill="#14253f">M 8%</text>
+<rect x="957" y="435" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="983" y="453" font-size="12" text-anchor="middle" fill="#14253f">M 0%</text>
+<rect x="741" y="464" width="52" height="27" rx="3" fill="#ffb996"/><text x="767" y="482" font-size="12" text-anchor="middle" fill="#14253f">S 31%</text>
+<rect x="795" y="464" width="52" height="27" rx="3" fill="#ffb996"/><text x="821" y="482" font-size="12" text-anchor="middle" fill="#14253f">S 31%</text>
+<rect x="849" y="464" width="52" height="27" rx="3" fill="#ffb996"/><text x="875" y="482" font-size="12" text-anchor="middle" fill="#14253f">S 24%</text>
+<rect x="903" y="464" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="929" y="482" font-size="12" text-anchor="middle" fill="#14253f">S 0%</text>
+<rect x="957" y="464" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="983" y="482" font-size="12" text-anchor="middle" fill="#14253f">S 0%</text>
+<rect x="741" y="493" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="767" y="511" font-size="12" text-anchor="middle" fill="#14253f">S -15%</text>
+<rect x="795" y="493" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="821" y="511" font-size="12" text-anchor="middle" fill="#14253f">S -13%</text>
+<rect x="849" y="493" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="875" y="511" font-size="12" text-anchor="middle" fill="#14253f">S 3%</text>
+<rect x="903" y="493" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="929" y="511" font-size="12" text-anchor="middle" fill="#14253f">S 3%</text>
+<rect x="957" y="493" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="983" y="511" font-size="12" text-anchor="middle" fill="#14253f">S 2%</text>
+<rect x="741" y="522" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="767" y="540" font-size="12" text-anchor="middle" fill="#14253f">S 3%</text>
+<rect x="795" y="522" width="52" height="27" rx="3" fill="#d5e3fa"/><text x="821" y="540" font-size="12" text-anchor="middle" fill="#14253f">S 8%</text>
+<rect x="849" y="522" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="875" y="540" font-size="12" text-anchor="middle" fill="#14253f">S -4%</text>
+<rect x="903" y="522" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="929" y="540" font-size="12" text-anchor="middle" fill="#14253f">S -4%</text>
+<rect x="957" y="522" width="52" height="27" rx="3" fill="#d5e3fa"/><text x="983" y="540" font-size="12" text-anchor="middle" fill="#14253f">S 6%</text>
+<rect x="741" y="551" width="52" height="27" rx="3" fill="#ffe6bb"/><text x="767" y="569" font-size="12" text-anchor="middle" fill="#14253f">C 16%</text>
+<rect x="795" y="551" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="821" y="569" font-size="12" text-anchor="middle" fill="#14253f">C 2%</text>
+<rect x="849" y="551" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="875" y="569" font-size="12" text-anchor="middle" fill="#14253f">C 1%</text>
+<rect x="903" y="551" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="929" y="569" font-size="12" text-anchor="middle" fill="#14253f">C -2%</text>
+<rect x="957" y="551" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="983" y="569" font-size="12" text-anchor="middle" fill="#14253f">C -2%</text>
+<rect x="741" y="580" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="767" y="598" font-size="12" text-anchor="middle" fill="#14253f">C 4%</text>
+<rect x="795" y="580" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="821" y="598" font-size="12" text-anchor="middle" fill="#14253f">C -4%</text>
+<rect x="849" y="580" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="875" y="598" font-size="12" text-anchor="middle" fill="#14253f">C 1%</text>
+<rect x="903" y="580" width="52" height="27" rx="3" fill="#d5e3fa"/><text x="929" y="598" font-size="12" text-anchor="middle" fill="#14253f">C 6%</text>
+<rect x="957" y="580" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="983" y="598" font-size="12" text-anchor="middle" fill="#14253f">C 1%</text>
+<rect x="741" y="609" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="767" y="627" font-size="12" text-anchor="middle" fill="#14253f">C 5%</text>
+<rect x="795" y="609" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="821" y="627" font-size="12" text-anchor="middle" fill="#14253f">C 0%</text>
+<rect x="849" y="609" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="875" y="627" font-size="12" text-anchor="middle" fill="#14253f">C -1%</text>
+<rect x="903" y="609" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="929" y="627" font-size="12" text-anchor="middle" fill="#14253f">C 0%</text>
+<rect x="957" y="609" width="52" height="27" rx="3" fill="#e0f4ee"/><text x="983" y="627" font-size="12" text-anchor="middle" fill="#14253f">C -1%</text>
+</svg>
